@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EstetiQ Cam" />
-  <title>EstetiQ Cam — Fotografia Clínica Padronizada</title>
+  <title>EstetiQ Cam — Padronização Clínica de Antes e Depois</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,8 +21,8 @@
           },
           colors: {
             obsidian: '#0A0A0C',
-            graphite: '#141418',
-            graphiteLight: '#1C1C22',
+            surface: '#141418',
+            surfaceLight: '#1C1C22',
             borderSubtle: '#26262E',
             champagne: '#D4AF37',
             champagneSoft: '#E5C76B',
@@ -50,7 +50,7 @@
       overscroll-behavior-y: none;
       overflow-x: hidden;
     }
-    /* Custom sleek range sliders for mobile */
+    /* Custom sleek range sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -67,7 +67,7 @@
       border-radius: 50%;
       background: #D4AF37;
       border: 2px solid #0A0A0C;
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
       cursor: pointer;
     }
     input[type="range"]::-moz-range-thumb {
@@ -76,18 +76,9 @@
       border-radius: 50%;
       background: #D4AF37;
       border: 2px solid #0A0A0C;
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
       cursor: pointer;
     }
-    /* Hide scrollbar cleanly */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Safe area padding for iPhone notches */
     .safe-top {
       padding-top: max(1rem, env(safe-area-inset-top));
     }
@@ -98,17 +89,17 @@
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-champagne/30">
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-sm pointer-events-none flex flex-col gap-2"></div>
 
-  <!-- ==================== TELA 1: PACIENTES (INÍCIO) ==================== -->
+  <!-- ==================== TELA 1: INÍCIO (PACIENTES & CLÍNICA) ==================== -->
   <div id="screen-home" class="min-h-screen flex flex-col max-w-md mx-auto bg-obsidian relative">
-    <!-- Header -->
-    <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-xl border-b border-borderSubtle px-5 pb-4 safe-top">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <!-- Brand Mark -->
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-champagne/25 to-champagne/5 border border-champagne/40 flex items-center justify-center shrink-0">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-xl border-b border-borderSubtle px-4 pb-3.5 safe-top">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand & Clinic Info -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="header-logo-box" class="w-10 h-10 rounded-xl bg-gradient-to-br from-champagne/20 to-champagne/5 border border-champagne/40 flex items-center justify-center shrink-0 overflow-hidden">
             <svg class="w-5 h-5 text-champagne" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
               <circle cx="12" cy="13" r="3" />
@@ -116,87 +107,177 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold">EstetiQ Cam</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-champagne/15 text-champagne border border-champagne/30 font-medium">PRO</span>
+              <span class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">EstetiQ Cam</span>
             </div>
-            <!-- Editable Clinic Name -->
-            <button id="btn-edit-clinic" class="group flex items-center gap-1.5 text-left max-w-full mt-0.5">
-              <h1 id="clinic-name-display" class="text-base font-semibold text-white truncate">Sua Clínica</h1>
-              <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:text-champagne transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-              </svg>
-            </button>
+            <h1 id="clinic-name-display" class="text-sm font-semibold text-white truncate">Sua Clínica</h1>
           </div>
         </div>
 
-        <!-- Demo Button -->
-        <button id="btn-load-demo" class="px-3 py-2 rounded-xl bg-graphite border border-borderSubtle hover:border-champagne/50 text-xs font-medium text-zinc-300 hover:text-champagne transition-all active:scale-95 shrink-0">
-          Demo
-        </button>
+        <!-- Header Action Buttons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-open-clinic-config" class="px-2.5 py-2 rounded-xl bg-surface border border-borderSubtle hover:border-champagne/50 text-[11px] font-medium text-zinc-200 hover:text-champagne transition-all active:scale-95 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-champagne" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Clínica / Logo</span>
+          </button>
+          <button id="btn-load-demo" class="px-2.5 py-2 rounded-xl bg-champagne/10 border border-champagne/40 text-[11px] font-semibold text-champagne hover:bg-champagne/20 transition-all active:scale-95">
+            Modo Demo
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 px-5 py-5 pb-28 space-y-5">
-      <!-- Action Banner / Primary CTA -->
-      <button id="btn-new-patient" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-champagne to-champagneSoft text-obsidian font-semibold text-base shadow-lg shadow-champagne/15 flex items-center justify-center gap-2.5 active:scale-[0.98] transition-transform">
+    <!-- Home Main Content -->
+    <main class="flex-1 px-4 py-5 pb-28 space-y-5">
+      <!-- Primary CTA -->
+      <button id="btn-new-patient" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-champagne to-champagneSoft text-obsidian font-semibold text-sm shadow-lg shadow-champagne/15 flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
         </svg>
-        <span>Novo Paciente / Protocolo</span>
+        <span>+ Novo Paciente</span>
       </button>
 
-      <!-- Stats Bar -->
+      <!-- Stats Overview -->
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-graphite border border-borderSubtle rounded-2xl p-3.5">
-          <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Protocolos</p>
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-3.5">
+          <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Pacientes</p>
           <p id="stat-total" class="text-xl font-semibold text-white mt-0.5">0</p>
         </div>
-        <div class="bg-graphite border border-borderSubtle rounded-2xl p-3.5">
-          <p class="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Prontos p/ Comparar</p>
+        <div class="bg-surface border border-borderSubtle rounded-2xl p-3.5">
+          <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Prontos p/ Estúdio</p>
           <p id="stat-ready" class="text-xl font-semibold text-emeraldClinical mt-0.5">0</p>
         </div>
       </div>
 
       <!-- Patient List Header -->
       <div class="flex items-center justify-between pt-1">
-        <h2 class="text-xs uppercase tracking-[0.16em] text-zinc-400 font-semibold">Pacientes Salvos</h2>
-        <span class="text-[11px] text-zinc-500">Armazenamento local HD</span>
+        <h2 class="text-xs uppercase tracking-[0.16em] text-zinc-400 font-semibold">Registros Clínicos</h2>
+        <span class="text-[11px] text-zinc-500">Salvo offline em HD</span>
       </div>
 
-      <!-- Patient Cards Container -->
-      <div id="patient-list" class="space-y-4">
-        <!-- Populated via JS -->
-      </div>
+      <!-- Patient Cards -->
+      <div id="patient-list" class="space-y-4"></div>
 
       <!-- Empty State -->
-      <div id="empty-state" class="hidden text-center py-12 px-6 rounded-3xl bg-graphite/60 border border-dashed border-borderSubtle">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-graphiteLight border border-borderSubtle flex items-center justify-center mb-4">
+      <div id="empty-state" class="hidden text-center py-12 px-6 rounded-3xl bg-surface/60 border border-dashed border-borderSubtle">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-surfaceLight border border-borderSubtle flex items-center justify-center mb-4">
           <svg class="w-7 h-7 text-champagne/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
           </svg>
         </div>
-        <h3 class="text-base font-semibold text-white">Nenhum protocolo ainda</h3>
-        <p class="text-sm text-zinc-400 mt-1.5 leading-relaxed">
-          Cadastre uma paciente ou carregue um exemplo clínico para testar a Câmera Fantasma e os filtros de melasma e contorno.
+        <h3 class="text-base font-semibold text-white">Nenhum paciente cadastrado</h3>
+        <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+          Cadastre um paciente ou toque em <strong>Modo Demo</strong> para testar imediatamente o layout Empilhado, filtros clínicos e a marca d'água anti-roubo.
         </p>
-        <button id="btn-empty-demo" class="mt-5 px-4 py-2.5 rounded-xl bg-graphiteLight border border-champagne/40 text-champagne text-sm font-medium hover:bg-champagne/10 transition-colors">
-          Carregar Exemplo Demo
+        <button id="btn-empty-demo" class="mt-5 px-4 py-2.5 rounded-xl bg-surfaceLight border border-champagne/40 text-champagne text-xs font-semibold hover:bg-champagne/10 transition-colors">
+          Carregar Modo Demo (Facial + Corporal)
         </button>
       </div>
     </main>
   </div>
 
-  <!-- ==================== MODAL: NOVO PACIENTE ==================== -->
-  <div id="modal-new-patient" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-    <div class="w-full max-w-md bg-graphite border-t sm:border border-borderSubtle rounded-t-3xl sm:rounded-3xl p-6 safe-bottom shadow-2xl">
+  <!-- ==================== MODAL: MINHA CLÍNICA & LOGO ==================== -->
+  <div id="modal-clinic" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-md bg-surface border-t sm:border border-borderSubtle rounded-t-3xl sm:rounded-3xl p-6 safe-bottom shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-5">
         <div>
-          <h3 class="text-lg font-semibold text-white">Novo Protocolo Clínico</h3>
-          <p class="text-xs text-zinc-400 mt-0.5">Padronize a evolução fotográfica da paciente</p>
+          <h3 class="text-lg font-semibold text-white">Minha Clínica &amp; Marca d'Água</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">Proteja suas fotos contra roubo e assine seus resultados</p>
         </div>
-        <button id="btn-close-modal-patient" class="w-9 h-9 rounded-full bg-graphiteLight border border-borderSubtle flex items-center justify-center text-zinc-400 hover:text-white">
+        <button id="btn-close-clinic" class="w-9 h-9 rounded-full bg-surfaceLight border border-borderSubtle flex items-center justify-center text-zinc-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Clinic Name -->
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Nome da Clínica</label>
+          <input id="input-clinic-name" type="text" maxlength="45" placeholder="Ex: Clínica Bruna Estética Avançada"
+            class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderSubtle text-white placeholder-zinc-600 focus:outline-none focus:border-champagne text-sm" />
+        </div>
+
+        <!-- Clinic Logo Upload -->
+        <div>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Logo da Clínica (PNG transparente recomendado)</label>
+          <div class="p-4 rounded-2xl bg-obsidian border border-borderSubtle flex items-center gap-4">
+            <div id="logo-preview-box" class="w-16 h-16 rounded-xl bg-surfaceLight border border-borderSubtle flex items-center justify-center overflow-hidden shrink-0">
+              <span class="text-[10px] text-zinc-500 text-center px-1">Sem logo</span>
+            </div>
+            <div class="flex-1 space-y-2">
+              <label class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-champagne/15 border border-champagne/40 text-champagne text-xs font-semibold cursor-pointer hover:bg-champagne/25 transition-colors">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span>Subir / Trocar Logo</span>
+                <input id="input-clinic-logo" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+              </label>
+              <button id="btn-remove-logo" type="button" class="hidden block text-[11px] text-red-400 hover:text-red-300 font-medium">
+                Remover logo atual
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Central Anti-Theft Watermark Settings -->
+        <div class="p-4 rounded-2xl bg-obsidian border border-borderSubtle space-y-3.5">
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <p class="text-xs font-semibold text-white">Marca d'Água Central Anti-Roubo</p>
+              <p class="text-[11px] text-zinc-500">Logo sutil sobre a linha divisória das fotos</p>
+            </div>
+            <div class="relative shrink-0">
+              <input id="input-wm-center-enabled" type="checkbox" class="sr-only peer" checked />
+              <div class="w-11 h-6 bg-surfaceLight border border-borderSubtle rounded-full peer peer-checked:bg-emeraldClinical/80 transition-colors"></div>
+              <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+            </div>
+          </label>
+
+          <div class="space-y-1.5 pt-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-zinc-400">Opacidade da Marca d'Água Central</span>
+              <span id="val-wm-opacity" class="font-mono text-champagne font-semibold">15%</span>
+            </div>
+            <input id="input-wm-opacity" type="range" min="5" max="35" step="1" value="15" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Footer Signature Toggle -->
+        <div class="p-4 rounded-2xl bg-obsidian border border-borderSubtle">
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <p class="text-xs font-semibold text-white">Assinatura no Rodapé</p>
+              <p class="text-[11px] text-zinc-500">Logo/nome da clínica + datas na base da imagem</p>
+            </div>
+            <div class="relative shrink-0">
+              <input id="input-footer-enabled" type="checkbox" class="sr-only peer" checked />
+              <div class="w-11 h-6 bg-surfaceLight border border-borderSubtle rounded-full peer peer-checked:bg-emeraldClinical/80 transition-colors"></div>
+              <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+            </div>
+          </label>
+        </div>
+
+        <button id="btn-save-clinic" class="w-full py-3.5 rounded-xl bg-champagne text-obsidian font-semibold text-sm active:scale-[0.98] transition-transform">
+          Salvar Configurações da Clínica
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NOVO PACIENTE ==================== -->
+  <div id="modal-new-patient" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-md bg-surface border-t sm:border border-borderSubtle rounded-t-3xl sm:rounded-3xl p-6 safe-bottom shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h3 class="text-lg font-semibold text-white">Novo Paciente</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">Crie o protocolo para padronizar o Antes e Depois</p>
+        </div>
+        <button id="btn-close-modal-patient" class="w-9 h-9 rounded-full bg-surfaceLight border border-borderSubtle flex items-center justify-center text-zinc-400 hover:text-white">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -205,29 +286,26 @@
 
       <form id="form-new-patient" class="space-y-4">
         <div>
-          <label class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">Nome da Paciente</label>
-          <input id="input-patient-name" type="text" required placeholder="Ex: Mariana Silva"
-            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-borderSubtle text-white placeholder-zinc-600 focus:outline-none focus:border-champagne transition-colors text-sm" />
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Nome da Paciente</label>
+          <input id="input-patient-name" type="text" required placeholder="Ex: Mariana Oliveira"
+            class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-borderSubtle text-white placeholder-zinc-600 focus:outline-none focus:border-champagne text-sm" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">Região</label>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Região</label>
             <select id="input-patient-region"
-              class="w-full px-3.5 py-3.5 rounded-xl bg-obsidian border border-borderSubtle text-white focus:outline-none focus:border-champagne text-sm">
-              <option value="Rosto / Melasma">Rosto / Melasma</option>
-              <option value="Abdômen">Abdômen</option>
-              <option value="Flancos">Flancos</option>
-              <option value="Glúteos">Glúteos</option>
-              <option value="Coxas">Coxas</option>
-              <option value="Braços">Braços</option>
-              <option value="Colo">Colo</option>
+              class="w-full px-3 py-3.5 rounded-xl bg-obsidian border border-borderSubtle text-white focus:outline-none focus:border-champagne text-sm">
+              <option value="Rosto">Rosto</option>
+              <option value="Abdômen/Flancos">Abdômen/Flancos</option>
+              <option value="Glúteos/Coxas">Glúteos/Coxas</option>
+              <option value="Braços/Colo">Braços/Colo</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium uppercase tracking-wider text-zinc-400 mb-1.5">Protocolo</label>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Protocolo</label>
             <select id="input-patient-protocol"
-              class="w-full px-3.5 py-3.5 rounded-xl bg-obsidian border border-borderSubtle text-white focus:outline-none focus:border-champagne text-sm">
+              class="w-full px-3 py-3.5 rounded-xl bg-obsidian border border-borderSubtle text-white focus:outline-none focus:border-champagne text-sm">
               <option value="Lavieen">Lavieen</option>
               <option value="HiPro">HiPro</option>
               <option value="Sonofocus">Sonofocus</option>
@@ -238,39 +316,25 @@
         </div>
 
         <button type="submit" class="w-full mt-2 py-4 rounded-xl bg-champagne text-obsidian font-semibold text-sm active:scale-[0.98] transition-transform">
-          Salvar e Iniciar Fotos
+          Salvar e Abrir Câmera (Antes)
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: EDITAR NOME DA CLÍNICA ==================== -->
-  <div id="modal-clinic" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm bg-graphite border border-borderSubtle rounded-3xl p-6 shadow-2xl">
-      <h3 class="text-lg font-semibold text-white">Nome da Clínica</h3>
-      <p class="text-xs text-zinc-400 mt-1">Aparece como marca d'água elegante nas imagens exportadas 4:5.</p>
-      <input id="input-clinic-name" type="text" maxlength="40" placeholder="Ex: Clínica Bruna Estética"
-        class="w-full mt-4 px-4 py-3.5 rounded-xl bg-obsidian border border-borderSubtle text-white placeholder-zinc-600 focus:outline-none focus:border-champagne text-sm" />
-      <div class="grid grid-cols-2 gap-3 mt-5">
-        <button id="btn-cancel-clinic" class="py-3 rounded-xl bg-graphiteLight border border-borderSubtle text-zinc-300 text-sm font-medium">Cancelar</button>
-        <button id="btn-save-clinic" class="py-3 rounded-xl bg-champagne text-obsidian text-sm font-semibold">Salvar</button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== MODAL: CONFIRMAR EXCLUSÃO ==================== -->
-  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm bg-graphite border border-borderSubtle rounded-3xl p-6 shadow-2xl">
-      <h3 class="text-base font-semibold text-white">Excluir protocolo?</h3>
-      <p id="confirm-message" class="text-xs text-zinc-400 mt-1.5">As fotos de Antes e Depois deste protocolo serão removidas permanentemente deste dispositivo.</p>
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm bg-surface border border-borderSubtle rounded-3xl p-6 shadow-2xl">
+      <h3 class="text-base font-semibold text-white">Excluir paciente?</h3>
+      <p class="text-xs text-zinc-400 mt-1.5">As fotos de Antes e Depois deste protocolo serão removidas deste dispositivo.</p>
       <div class="grid grid-cols-2 gap-3 mt-5">
-        <button id="btn-cancel-confirm" class="py-3 rounded-xl bg-graphiteLight border border-borderSubtle text-zinc-300 text-sm font-medium">Cancelar</button>
+        <button id="btn-cancel-confirm" class="py-3 rounded-xl bg-surfaceLight border border-borderSubtle text-zinc-300 text-sm font-medium">Cancelar</button>
         <button id="btn-ok-confirm" class="py-3 rounded-xl bg-red-500/90 text-white text-sm font-semibold">Excluir</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TELA 2: CÂMERA CLÍNICA ==================== -->
+  <!-- ==================== TELA 2: CÂMERA CLÍNICA INTELIGENTE ==================== -->
   <div id="screen-camera" class="fixed inset-0 z-40 hidden flex-col bg-black select-none">
     <!-- Top Camera Bar -->
     <div class="relative z-20 flex items-center justify-between px-4 pb-3 safe-top bg-gradient-to-b from-black/90 via-black/60 to-transparent">
@@ -282,8 +346,8 @@
 
       <div class="text-center min-w-0 px-2">
         <div class="flex items-center justify-center gap-1.5">
-          <span id="cam-badge-mode" class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-champagne text-obsidian">ANTES</span>
-          <span id="cam-region-label" class="text-xs text-zinc-300 truncate max-w-[140px]">Rosto / Melasma</span>
+          <span id="cam-badge-mode" class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-white text-obsidian">ANTES</span>
+          <span id="cam-region-label" class="text-xs text-zinc-300 truncate max-w-[130px]">Rosto</span>
         </div>
         <p id="cam-patient-name" class="text-xs font-medium text-white truncate mt-0.5">Paciente</p>
       </div>
@@ -302,25 +366,30 @@
       </div>
     </div>
 
-    <!-- Live Viewfinder Container -->
-    <div id="viewfinder-wrapper" class="relative flex-1 overflow-hidden bg-obsidian flex items-center justify-center">
+    <!-- Live Viewfinder -->
+    <div class="relative flex-1 overflow-hidden bg-obsidian flex items-center justify-center">
       <!-- Video Stream -->
       <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover transition-transform duration-200"></video>
 
-      <!-- Fallback message if camera unavailable -->
+      <!-- Torch Memory Replication Banner (Visible on 'Depois') -->
+      <div id="torch-memory-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-champagne/40 text-[11px] font-medium text-zinc-100 whitespace-nowrap shadow-lg">
+        ⚡ Lanterna ligada (igual ao Antes)
+      </div>
+
+      <!-- Fallback if Camera Unavailable -->
       <div id="camera-fallback-msg" class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-obsidian/95 z-10">
         <svg class="w-12 h-12 text-champagne/70 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
         </svg>
         <p class="text-sm font-medium text-white">Câmera indisponível neste navegador</p>
-        <p class="text-xs text-zinc-400 mt-1">Você pode importar uma foto da galeria usando o botão abaixo.</p>
+        <p class="text-xs text-zinc-400 mt-1">Use o botão <strong>Galeria</strong> abaixo para importar uma foto e testar.</p>
       </div>
 
-      <!-- Ghost Overlay (Before Photo or Neon Contour) -->
+      <!-- Ghost Overlay & Sobel Contour -->
       <img id="ghost-image" alt="Ghost Overlay" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none z-10" style="opacity: 0.35;" />
       <canvas id="ghost-contour-canvas" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none z-10" style="opacity: 0.65;"></canvas>
 
-      <!-- Rule of Thirds Grid + Center Reference -->
+      <!-- Clinical Grid -->
       <div class="absolute inset-0 pointer-events-none z-10">
         <div class="w-full h-full grid grid-cols-3 grid-rows-3">
           <div class="border-r border-b border-white/15"></div>
@@ -333,27 +402,21 @@
           <div class="border-r border-white/15"></div>
           <div></div>
         </div>
-        <!-- Center Horizontal Clinical Line -->
         <div class="absolute top-1/2 left-0 right-0 h-px bg-champagne/30"></div>
       </div>
 
       <!-- Gyroscope Clinical Level Reticle -->
       <div id="gyro-reticle" class="absolute inset-0 pointer-events-none z-20 flex flex-col items-center justify-center">
-        <!-- Alignment Pill -->
         <div id="gyro-badge" class="mb-4 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[11px] font-semibold tracking-wider text-zinc-200 transition-colors">
           NÍVEL INATIVO
         </div>
-        <!-- Reticle Ring & Horizon Line -->
         <div id="gyro-ring" class="relative w-28 h-28 rounded-full border-2 border-white/30 flex items-center justify-center transition-colors duration-150">
-          <!-- Fixed Crosshair -->
           <div class="w-4 h-px bg-white/60"></div>
           <div class="h-4 w-px bg-white/60 absolute"></div>
-          <!-- Moving Tilt Indicator -->
-          <div id="gyro-bubble" class="absolute w-16 h-0.5 bg-champagne rounded-full transition-transform duration-75 shadow-[0_0_8px_rgba(212,175,55,0.8)]"></div>
+          <div id="gyro-bubble" class="absolute w-16 h-0.5 bg-champagne rounded-full transition-transform duration-75 shadow-[0_0_8px_rgba(212,175,55,0.85)]"></div>
         </div>
-        <!-- Live Degrees Readout -->
-        <div id="gyro-readout" class="mt-3 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-[11px] font-mono text-zinc-300">
-          V: --° &nbsp;|&nbsp; H: --°
+        <div id="gyro-readout" class="mt-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-sm text-[11px] font-mono text-zinc-300">
+          Pitch: --° &nbsp;|&nbsp; Roll: --°
         </div>
       </div>
 
@@ -361,38 +424,34 @@
       <div id="shutter-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-150 z-30"></div>
     </div>
 
-    <!-- Camera Bottom Controls -->
+    <!-- Bottom Camera Controls -->
     <div class="relative z-20 bg-obsidian/95 border-t border-borderSubtle px-4 pt-3 safe-bottom space-y-3">
-      <!-- Ghost Overlay Controls (Only visible when taking 'Depois' & 'Antes' exists) -->
-      <div id="ghost-controls" class="hidden bg-graphite border border-borderSubtle rounded-2xl p-3 space-y-2.5">
+      <!-- Ghost Overlay Controls (Only when 'Antes' exists and mode is 'Depois') -->
+      <div id="ghost-controls" class="hidden bg-surface border border-borderSubtle rounded-2xl p-3 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
             <span class="text-xs font-medium text-zinc-200">Câmera Fantasma</span>
             <span id="ghost-opacity-val" class="text-[11px] font-mono text-champagne">35%</span>
           </div>
-          <button id="btn-toggle-contour" class="px-3 py-1.5 rounded-xl bg-graphiteLight border border-borderSubtle text-[11px] font-medium text-zinc-300 transition-colors">
-            Modo Contorno (Neon)
+          <button id="btn-toggle-contour" class="px-3 py-1.5 rounded-xl bg-surfaceLight border border-borderSubtle text-[11px] font-medium text-zinc-300 transition-colors">
+            Modo Contorno
           </button>
         </div>
-        <input id="slider-ghost-opacity" type="range" min="0" max="75" value="35" class="w-full" />
+        <input id="slider-ghost-opacity" type="range" min="0" max="70" value="35" class="w-full" />
       </div>
 
-      <!-- Lens Selector: 1x Corporal vs 2x Facial -->
+      <!-- Lens Selector -->
       <div class="flex items-center justify-center gap-2">
-        <button id="btn-lens-1x" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-champagne text-obsidian transition-all">
-          1x Corporal
-        </button>
-        <button id="btn-lens-2x" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-graphite border border-borderSubtle text-zinc-300 transition-all">
-          2x Facial
-        </button>
+        <button id="btn-lens-1x" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-champagne text-obsidian transition-all">1x Corporal</button>
+        <button id="btn-lens-2x" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-surface border border-borderSubtle text-zinc-300 transition-all">2x Facial</button>
       </div>
 
-      <!-- Main Capture Row: Gallery Upload | Shutter | Flip Camera -->
+      <!-- Main Capture Row -->
       <div class="flex items-center justify-around pt-1 pb-1">
-        <!-- Upload from Gallery -->
+        <!-- Gallery Upload -->
         <label class="flex flex-col items-center gap-1 cursor-pointer active:scale-95">
-          <div class="w-12 h-12 rounded-2xl bg-graphite border border-borderSubtle flex items-center justify-center text-zinc-200">
+          <div class="w-12 h-12 rounded-2xl bg-surface border border-borderSubtle flex items-center justify-center text-zinc-200">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
@@ -406,9 +465,9 @@
           <div class="w-full h-full rounded-full bg-white shadow-inner"></div>
         </button>
 
-        <!-- Switch Front/Rear Camera -->
+        <!-- Switch Camera -->
         <button id="btn-switch-camera" class="flex flex-col items-center gap-1 active:scale-95">
-          <div class="w-12 h-12 rounded-2xl bg-graphite border border-borderSubtle flex items-center justify-center text-zinc-200">
+          <div class="w-12 h-12 rounded-2xl bg-surface border border-borderSubtle flex items-center justify-center text-zinc-200">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -419,102 +478,141 @@
     </div>
   </div>
 
-  <!-- ==================== TELA 3: COMPARAÇÃO, FILTROS & EXPORTAÇÃO ==================== -->
-  <div id="screen-compare" class="hidden min-h-screen flex-col max-w-md mx-auto bg-obsidian pb-10">
+  <!-- ==================== TELA 3: ESTÚDIO DE COMPARAÇÃO & EXPORTAÇÃO ==================== -->
+  <div id="screen-compare" class="hidden min-h-screen flex-col max-w-md mx-auto bg-obsidian pb-12">
     <!-- Top Nav -->
     <header class="sticky top-0 z-30 bg-obsidian/90 backdrop-blur-xl border-b border-borderSubtle px-4 pb-3 safe-top flex items-center justify-between gap-2">
-      <button id="btn-compare-back" class="w-10 h-10 rounded-xl bg-graphite border border-borderSubtle flex items-center justify-center text-zinc-200 active:scale-95">
+      <button id="btn-compare-back" class="w-10 h-10 rounded-xl bg-surface border border-borderSubtle flex items-center justify-center text-zinc-200 active:scale-95">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
       <div class="text-center min-w-0 flex-1">
         <h2 id="compare-patient-name" class="text-sm font-semibold text-white truncate">Paciente</h2>
-        <p id="compare-protocol-meta" class="text-[11px] text-champagne truncate">Rosto / Melasma • Lavieen</p>
+        <p id="compare-protocol-meta" class="text-[11px] text-champagne truncate">Rosto • Lavieen</p>
       </div>
-      <button id="btn-reset-adjust" class="px-2.5 py-2 rounded-xl bg-graphite border border-borderSubtle text-[11px] text-zinc-400 hover:text-white">
+      <button id="btn-reset-adjust" class="px-2.5 py-2 rounded-xl bg-surface border border-borderSubtle text-[11px] text-zinc-400 hover:text-white">
         Resetar
       </button>
     </header>
 
-    <main class="px-4 pt-4 space-y-5">
-      <!-- Mode Tabs: Lado a Lado vs Slider -->
-      <div class="grid grid-cols-2 p-1 rounded-2xl bg-graphite border border-borderSubtle">
-        <button id="tab-side-by-side" class="py-2.5 rounded-xl text-xs font-semibold bg-champagne text-obsidian transition-all">
+    <main class="px-4 pt-4 space-y-4">
+      <!-- Layout Selector (3 modes: Empilhado, Lado a Lado, Deslize) -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-surface border border-borderSubtle">
+        <button data-layout="stacked" class="layout-tab py-2.5 px-1 rounded-xl text-[11px] font-semibold bg-champagne text-obsidian transition-all">
+          Empilhado
+        </button>
+        <button data-layout="side" class="layout-tab py-2.5 px-1 rounded-xl text-[11px] font-semibold text-zinc-400 hover:text-white transition-all">
           Lado a Lado
         </button>
-        <button id="tab-slider" class="py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all">
-          Deslizar (Slider)
+        <button data-layout="slider" class="layout-tab py-2.5 px-1 rounded-xl text-[11px] font-semibold text-zinc-400 hover:text-white transition-all">
+          Deslize
         </button>
       </div>
 
-      <!-- Visual Comparison Stage -->
-      <div class="relative rounded-3xl overflow-hidden bg-graphite border border-borderSubtle shadow-2xl">
-        <!-- MODE 1: SIDE BY SIDE -->
-        <div id="view-side-by-side" class="grid grid-cols-2 gap-0.5 bg-obsidian">
-          <div class="relative aspect-[3/4] bg-obsidian overflow-hidden">
-            <canvas id="canvas-sbs-before" class="w-full h-full object-cover block"></canvas>
-            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-sm text-[10px] font-semibold tracking-wider text-white border border-white/10">ANTES</span>
-            <span id="label-date-before" class="absolute bottom-2 left-2.5 text-[10px] text-zinc-300 drop-shadow"></span>
+      <!-- Slider Direction Toggle (Visible only in Deslize mode) -->
+      <div id="slider-axis-bar" class="hidden flex items-center justify-between px-3 py-2 rounded-xl bg-surface border border-borderSubtle">
+        <span class="text-[11px] text-zinc-400">Direção do Deslize:</span>
+        <button id="btn-toggle-slider-axis" class="px-3 py-1 rounded-lg bg-obsidian border border-champagne/40 text-[11px] font-semibold text-champagne">
+          Horizontal (Esq / Dir)
+        </button>
+      </div>
+
+      <!-- Visual Comparison Stage (Live Preview with Dual Watermark) -->
+      <div class="relative rounded-3xl overflow-hidden bg-surface border border-borderSubtle shadow-2xl">
+        <!-- Main Stage Wrapper -->
+        <div id="stage-wrapper" class="relative bg-obsidian">
+
+          <!-- MODE A: EMPILHADO (Cima / Baixo — horizontal dividing line) -->
+          <div id="view-stacked" class="flex flex-col gap-0.5 bg-obsidian">
+            <div class="relative aspect-[16/10] w-full bg-obsidian overflow-hidden">
+              <canvas id="canvas-stack-before" class="w-full h-full object-cover block"></canvas>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold tracking-wider text-white border border-white/10">ANTES</span>
+            </div>
+            <div class="relative aspect-[16/10] w-full bg-obsidian overflow-hidden">
+              <canvas id="canvas-stack-after" class="w-full h-full object-cover block"></canvas>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-champagne/95 text-[10px] font-bold tracking-wider text-obsidian">DEPOIS</span>
+            </div>
           </div>
-          <div class="relative aspect-[3/4] bg-obsidian overflow-hidden">
-            <canvas id="canvas-sbs-after" class="w-full h-full object-cover block"></canvas>
-            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-champagne/90 text-[10px] font-bold tracking-wider text-obsidian">DEPOIS</span>
-            <span id="label-date-after" class="absolute bottom-2 right-2.5 text-[10px] text-zinc-300 drop-shadow"></span>
+
+          <!-- MODE B: LADO A LADO (Esq / Dir — vertical dividing line) -->
+          <div id="view-side" class="hidden grid grid-cols-2 gap-0.5 bg-obsidian">
+            <div class="relative aspect-[3/4] bg-obsidian overflow-hidden">
+              <canvas id="canvas-side-before" class="w-full h-full object-cover block"></canvas>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold tracking-wider text-white border border-white/10">ANTES</span>
+            </div>
+            <div class="relative aspect-[3/4] bg-obsidian overflow-hidden">
+              <canvas id="canvas-side-after" class="w-full h-full object-cover block"></canvas>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-champagne/95 text-[10px] font-bold tracking-wider text-obsidian">DEPOIS</span>
+            </div>
+          </div>
+
+          <!-- MODE C: DESLIZE INTERATIVO (Horizontal or Vertical) -->
+          <div id="view-slider" class="hidden relative aspect-[4/5] w-full bg-obsidian overflow-hidden touch-none select-none cursor-ew-resize">
+            <canvas id="canvas-slider-after" class="absolute inset-0 w-full h-full object-cover block"></canvas>
+            <div id="slider-before-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+              <canvas id="canvas-slider-before" class="absolute inset-0 w-full h-full object-cover block"></canvas>
+            </div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-sm text-[10px] font-semibold tracking-wider text-white border border-white/10 pointer-events-none">ANTES</span>
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-champagne/95 text-[10px] font-bold tracking-wider text-obsidian pointer-events-none">DEPOIS</span>
+            <!-- Draggable Divider Handle -->
+            <div id="slider-handle" class="absolute top-0 bottom-0 w-0.5 bg-champagne shadow-[0_0_12px_rgba(212,175,55,0.9)] pointer-events-none" style="left: 50%;">
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-obsidian/90 border-2 border-champagne flex items-center justify-center text-champagne shadow-xl">
+                <svg id="slider-handle-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTRAL ANTI-THEFT WATERMARK OVERLAY (Live Preview) -->
+          <div id="preview-center-watermark" class="pointer-events-none absolute inset-0 flex items-center justify-center z-20 overflow-hidden">
+            <img id="preview-wm-logo-img" alt="" class="hidden max-w-[44%] max-h-[26%] object-contain select-none" />
+            <span id="preview-wm-text" class="hidden text-lg font-bold tracking-[0.22em] uppercase text-white text-center px-4 drop-shadow">SUA CLÍNICA</span>
           </div>
         </div>
 
-        <!-- MODE 2: INTERACTIVE SLIDER -->
-        <div id="view-slider" class="hidden relative aspect-[3/4] w-full bg-obsidian overflow-hidden touch-none select-none cursor-ew-resize">
-          <!-- Bottom layer: After -->
-          <canvas id="canvas-slider-after" class="absolute inset-0 w-full h-full object-cover block"></canvas>
-          <!-- Top clipped layer: Before -->
-          <div id="slider-before-clip" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
-            <canvas id="canvas-slider-before" class="absolute inset-0 w-full h-full object-cover block"></canvas>
+        <!-- ELEGANT FOOTER SIGNATURE PREVIEW -->
+        <div id="preview-footer-bar" class="bg-obsidian border-t border-borderSubtle px-4 py-3 flex items-center justify-between gap-2">
+          <div class="text-[10px] text-zinc-400">
+            <span class="text-zinc-500">Antes:</span> <span id="footer-date-before" class="text-zinc-200 font-medium">--/--</span>
           </div>
-          <!-- Labels -->
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm text-[10px] font-semibold tracking-wider text-white border border-white/10 pointer-events-none">ANTES</span>
-          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-champagne/90 text-[10px] font-bold tracking-wider text-obsidian pointer-events-none">DEPOIS</span>
-          <!-- Draggable Divider Handle -->
-          <div id="slider-handle" class="absolute top-0 bottom-0 w-0.5 bg-champagne shadow-[0_0_12px_rgba(212,175,55,0.9)] pointer-events-none" style="left: 50%;">
-            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-obsidian/90 border-2 border-champagne flex items-center justify-center text-champagne shadow-xl">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
-              </svg>
-            </div>
+          <div class="flex items-center justify-center gap-2 min-w-0">
+            <img id="footer-logo-img" alt="" class="hidden h-6 max-w-[110px] object-contain" />
+            <span id="footer-clinic-name" class="text-xs font-semibold text-champagne truncate">Sua Clínica</span>
+          </div>
+          <div class="text-[10px] text-zinc-400">
+            <span class="text-zinc-500">Depois:</span> <span id="footer-date-after" class="text-zinc-200 font-medium">--/--</span>
           </div>
         </div>
       </div>
 
-      <!-- Clinical Filters Section -->
-      <section class="bg-graphite border border-borderSubtle rounded-3xl p-4 space-y-4">
+      <!-- Clinical Filters & Light Normalization -->
+      <section class="bg-surface border border-borderSubtle rounded-3xl p-4 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs uppercase tracking-[0.15em] text-zinc-400 font-semibold">Filtros Clínicos (1-Clique)</h3>
-          <!-- Normalize Light Toggle -->
+          <h3 class="text-xs uppercase tracking-[0.14em] text-zinc-400 font-semibold">Filtros Clínicos</h3>
           <label class="flex items-center gap-2 cursor-pointer">
-            <span class="text-[11px] font-medium text-zinc-300">Igualar Iluminação</span>
+            <span class="text-[11px] font-medium text-zinc-300">Igualar Luz/Cor</span>
             <div class="relative">
               <input id="toggle-normalize" type="checkbox" class="sr-only peer" />
-              <div class="w-10 h-5.5 bg-obsidian border border-borderSubtle rounded-full peer peer-checked:bg-emeraldClinical/80 transition-colors h-6"></div>
+              <div class="w-10 h-6 bg-obsidian border border-borderSubtle rounded-full peer peer-checked:bg-emeraldClinical/80 transition-colors"></div>
               <div class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-4"></div>
             </div>
           </label>
         </div>
 
-        <!-- 3 Filter Buttons -->
         <div class="grid grid-cols-3 gap-2">
           <button data-filter="original" class="filter-btn py-3 px-2 rounded-2xl border text-xs font-semibold transition-all bg-champagne text-obsidian border-champagne">
             Original
           </button>
           <button data-filter="melasma" class="filter-btn py-3 px-2 rounded-2xl border text-xs font-semibold transition-all bg-obsidian text-zinc-300 border-borderSubtle hover:border-champagne/50">
-            Melasma &amp; Manchas
+            Melasma
           </button>
           <button data-filter="body" class="filter-btn py-3 px-2 rounded-2xl border text-xs font-semibold transition-all bg-obsidian text-zinc-300 border-borderSubtle hover:border-champagne/50">
-            Contorno Corporal
+            Corporal
           </button>
         </div>
 
-        <!-- Intensity Slider -->
         <div id="filter-intensity-wrap" class="hidden space-y-1.5 pt-1">
           <div class="flex justify-between text-xs">
             <span class="text-zinc-400">Intensidade do Filtro</span>
@@ -524,44 +622,40 @@
         </div>
       </section>
 
-      <!-- Micro-Alignment Section (Collapsible) -->
-      <section class="bg-graphite border border-borderSubtle rounded-3xl overflow-hidden">
+      <!-- Micro-Alignment (Collapsible) -->
+      <section class="bg-surface border border-borderSubtle rounded-3xl overflow-hidden">
         <button id="btn-toggle-align-panel" class="w-full p-4 flex items-center justify-between text-left">
           <div>
-            <h3 class="text-xs uppercase tracking-[0.15em] text-zinc-300 font-semibold">Micro-Alinhamento do "Depois"</h3>
-            <p class="text-[11px] text-zinc-500 mt-0.5">Ajuste fino de zoom, posição e rotação</p>
+            <h3 class="text-xs uppercase tracking-[0.14em] text-zinc-300 font-semibold">Micro-Alinhamento do "Depois"</h3>
+            <p class="text-[11px] text-zinc-500 mt-0.5">Ajuste fino de zoom, posição X/Y e rotação</p>
           </div>
           <svg id="icon-align-chevron" class="w-5 h-5 text-zinc-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
-        <div id="panel-align-controls" class="hidden px-4 pb-4 space-y-3.5 border-t border-borderSubtle pt-3.5">
-          <!-- Zoom -->
+        <div id="panel-align-controls" class="hidden px-4 pb-4 space-y-3 border-t border-borderSubtle pt-3.5">
           <div class="space-y-1">
             <div class="flex justify-between text-xs">
               <span class="text-zinc-400">Zoom</span>
               <span id="val-align-zoom" class="font-mono text-champagne">100%</span>
             </div>
-            <input id="slider-align-zoom" type="range" min="90" max="115" step="0.5" value="100" class="w-full" />
+            <input id="slider-align-zoom" type="range" min="90" max="118" step="0.5" value="100" class="w-full" />
           </div>
-          <!-- Position X -->
           <div class="space-y-1">
             <div class="flex justify-between text-xs">
-              <span class="text-zinc-400">Posição Horizontal (X)</span>
+              <span class="text-zinc-400">Posição X</span>
               <span id="val-align-x" class="font-mono text-champagne">0%</span>
             </div>
             <input id="slider-align-x" type="range" min="-15" max="15" step="0.5" value="0" class="w-full" />
           </div>
-          <!-- Position Y -->
           <div class="space-y-1">
             <div class="flex justify-between text-xs">
-              <span class="text-zinc-400">Posição Vertical (Y)</span>
+              <span class="text-zinc-400">Posição Y</span>
               <span id="val-align-y" class="font-mono text-champagne">0%</span>
             </div>
             <input id="slider-align-y" type="range" min="-15" max="15" step="0.5" value="0" class="w-full" />
           </div>
-          <!-- Rotation -->
           <div class="space-y-1">
             <div class="flex justify-between text-xs">
               <span class="text-zinc-400">Rotação</span>
@@ -572,21 +666,40 @@
         </div>
       </section>
 
-      <!-- Export Actions -->
-      <section class="grid grid-cols-2 gap-3 pt-1">
-        <button id="btn-export-save" class="py-4 px-4 rounded-2xl bg-gradient-to-r from-champagne to-champagneSoft text-obsidian font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-champagne/15 active:scale-[0.98] transition-transform">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>Salvar (4:5)</span>
-        </button>
+      <!-- Export Panel: Format Selector + Download/Share -->
+      <section class="bg-surface border border-borderSubtle rounded-3xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs uppercase tracking-[0.14em] text-zinc-400 font-semibold">Exportação HD</h3>
+          <button id="btn-studio-wm-config" class="text-[11px] font-medium text-champagne hover:underline">
+            Configurar Logo / Marca d'Água
+          </button>
+        </div>
 
-        <button id="btn-export-share" class="py-4 px-4 rounded-2xl bg-graphite border border-champagne/40 text-champagne font-semibold text-sm flex items-center justify-center gap-2 hover:bg-champagne/10 active:scale-[0.98] transition-all">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-          </svg>
-          <span>Compartilhar</span>
-        </button>
+        <!-- Aspect Ratio Selector -->
+        <div class="grid grid-cols-2 gap-2">
+          <button data-format="4:5" class="format-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all bg-champagne/15 border-champagne text-champagne">
+            4:5 Feed (1080×1350)
+          </button>
+          <button data-format="9:16" class="format-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all bg-obsidian border-borderSubtle text-zinc-400">
+            9:16 Stories (1080×1920)
+          </button>
+        </div>
+
+        <!-- Download & Share Buttons -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="btn-export-download" class="py-3.5 px-4 rounded-2xl bg-gradient-to-r from-champagne to-champagneSoft text-obsidian font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-champagne/15 active:scale-[0.98] transition-transform">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Baixar PNG</span>
+          </button>
+          <button id="btn-export-share" class="py-3.5 px-4 rounded-2xl bg-obsidian border border-champagne/40 text-champagne font-semibold text-xs flex items-center justify-center gap-2 hover:bg-champagne/10 active:scale-[0.98] transition-all">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>Compartilhar</span>
+          </button>
+        </div>
       </section>
     </main>
   </div>
@@ -594,22 +707,24 @@
   <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
   <script>
     /**
-     * EstetiQ Cam — Clinical Before & After Standardization WebApp
-     * Architecture:
-     * 1. Storage Layer (IndexedDB with in-memory fallback + localStorage for clinic name)
-     * 2. Clinical Camera Engine (MediaDevices, Torch, Optical/Digital Zoom, Gyroscope Level, Sobel Edge Contour)
-     * 3. Image Processing Pipeline (Light Normalization, Melasma Pigment Filter, Body Contour Filter, 1080x1350 Export)
-     * 4. UI Controller (Home, Camera, Comparison & Interactive Slider)
+     * EstetiQ Cam Pro — Clinical Before & After Standardization WebApp
+     * Modules:
+     * 1. Toast & Helpers
+     * 2. IndexedDB Persistence (Patients + Clinic Settings/Logo)
+     * 3. App State & Navigation
+     * 4. Clinic Settings & Demo Data Generator (Facial Melasma + Body Contouring + Demo Logo)
+     * 5. Smart Clinical Camera (Torch/Zoom/Angle Memory, Gyroscope ±1.5°, Ghost Overlay & Sobel Contour)
+     * 6. Comparison Studio (Stacked / Side-by-Side / Dual-Axis Slider, Light Normalization, Clinical Filters, Dual Watermark, 4:5 & 9:16 Export)
      */
 
     // =========================================================================
-    // 1. UTILITIES & TOAST SYSTEM
+    // 1. TOAST & HELPERS
     // =========================================================================
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
       const styles = {
-        info: 'bg-graphite/95 border-borderSubtle text-zinc-100',
+        info: 'bg-surface/95 border-borderSubtle text-zinc-100',
         success: 'bg-emeraldClinical/20 border-emeraldClinical/50 text-emerald-200',
         warn: 'bg-champagne/20 border-champagne/50 text-amber-100',
         error: 'bg-red-500/20 border-red-500/50 text-red-200',
@@ -618,10 +733,7 @@
       el.textContent = message;
       container.appendChild(el);
 
-      requestAnimationFrame(() => {
-        el.classList.remove('opacity-0', '-translate-y-2');
-      });
-
+      requestAnimationFrame(() => el.classList.remove('opacity-0', '-translate-y-2'));
       setTimeout(() => {
         el.classList.add('opacity-0', '-translate-y-2');
         setTimeout(() => el.remove(), 300);
@@ -629,25 +741,43 @@
     }
 
     function formatDateBR(isoString) {
-      if (!isoString) return '';
+      if (!isoString) return '--/--/--';
       try {
-        const d = new Date(isoString);
-        return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
+        return new Date(isoString).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit' });
       } catch {
-        return '';
+        return '--/--/--';
       }
     }
 
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     // =========================================================================
-    // 2. INDEXEDDB STORAGE LAYER
+    // 2. INDEXEDDB STORAGE LAYER (Patients + Clinic Settings)
     // =========================================================================
-    const DB_NAME = 'EstetiQCamDB';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'patients';
+    const DB_NAME = 'EstetiQCamProDB';
+    const DB_VERSION = 2;
+    const STORE_PATIENTS = 'patients';
+    const STORE_SETTINGS = 'settings';
+
+    const DEFAULT_SETTINGS = {
+      id: 'clinic_profile',
+      clinicName: 'Sua Clínica',
+      clinicLogo: null, // DataURL PNG/JPG
+      watermarkCenterEnabled: true,
+      watermarkOpacity: 15, // 5 to 35
+      footerSignatureEnabled: true,
+    };
 
     const Storage = {
       db: null,
-      memoryFallback: [],
+      memPatients: [],
+      memSettings: { ...DEFAULT_SETTINGS },
 
       async init() {
         return new Promise((resolve) => {
@@ -659,62 +789,83 @@
             const req = indexedDB.open(DB_NAME, DB_VERSION);
             req.onupgradeneeded = (e) => {
               const db = e.target.result;
-              if (!db.objectStoreNames.contains(STORE_NAME)) {
-                db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+              if (!db.objectStoreNames.contains(STORE_PATIENTS)) {
+                db.createObjectStore(STORE_PATIENTS, { keyPath: 'id' });
+              }
+              if (!db.objectStoreNames.contains(STORE_SETTINGS)) {
+                db.createObjectStore(STORE_SETTINGS, { keyPath: 'id' });
               }
             };
             req.onsuccess = (e) => {
               this.db = e.target.result;
               resolve();
             };
-            req.onerror = () => {
-              console.warn('IndexedDB unavailable, using memory fallback.');
-              resolve();
-            };
-          } catch (err) {
-            console.warn('IndexedDB error:', err);
+            req.onerror = () => resolve();
+          } catch {
             resolve();
           }
         });
       },
 
-      async getAll() {
-        if (!this.db) return [...this.memoryFallback].sort((a, b) => b.createdAt - a.createdAt);
+      async getSettings() {
+        if (!this.db) return { ...this.memSettings };
         return new Promise((resolve) => {
-          const tx = this.db.transaction(STORE_NAME, 'readonly');
-          const req = tx.objectStore(STORE_NAME).getAll();
-          req.onsuccess = () => {
-            const items = req.result || [];
-            items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            resolve(items);
-          };
-          req.onerror = () => resolve([]);
+          const tx = this.db.transaction(STORE_SETTINGS, 'readonly');
+          const req = tx.objectStore(STORE_SETTINGS).get('clinic_profile');
+          req.onsuccess = () => resolve(req.result ? { ...DEFAULT_SETTINGS, ...req.result } : { ...DEFAULT_SETTINGS });
+          req.onerror = () => resolve({ ...DEFAULT_SETTINGS });
         });
       },
 
-      async save(patient) {
-        if (!this.db) {
-          const idx = this.memoryFallback.findIndex((p) => p.id === patient.id);
-          if (idx >= 0) this.memoryFallback[idx] = patient;
-          else this.memoryFallback.push(patient);
-          return;
-        }
+      async saveSettings(settings) {
+        const record = { ...DEFAULT_SETTINGS, ...settings, id: 'clinic_profile' };
+        this.memSettings = record;
+        if (!this.db) return;
         return new Promise((resolve, reject) => {
-          const tx = this.db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put(patient);
+          const tx = this.db.transaction(STORE_SETTINGS, 'readwrite');
+          tx.objectStore(STORE_SETTINGS).put(record);
           tx.oncomplete = () => resolve();
           tx.onerror = (e) => reject(e);
         });
       },
 
-      async remove(id) {
+      async getAllPatients() {
+        if (!this.db) return [...this.memPatients].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        return new Promise((resolve) => {
+          const tx = this.db.transaction(STORE_PATIENTS, 'readonly');
+          const req = tx.objectStore(STORE_PATIENTS).getAll();
+          req.onsuccess = () => {
+            const list = req.result || [];
+            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            resolve(list);
+          };
+          req.onerror = () => resolve([]);
+        });
+      },
+
+      async savePatient(patient) {
         if (!this.db) {
-          this.memoryFallback = this.memoryFallback.filter((p) => p.id !== id);
+          const idx = this.memPatients.findIndex((p) => p.id === patient.id);
+          if (idx >= 0) this.memPatients[idx] = patient;
+          else this.memPatients.push(patient);
           return;
         }
         return new Promise((resolve, reject) => {
-          const tx = this.db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).delete(id);
+          const tx = this.db.transaction(STORE_PATIENTS, 'readwrite');
+          tx.objectStore(STORE_PATIENTS).put(patient);
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e);
+        });
+      },
+
+      async deletePatient(id) {
+        if (!this.db) {
+          this.memPatients = this.memPatients.filter((p) => p.id !== id);
+          return;
+        }
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(STORE_PATIENTS, 'readwrite');
+          tx.objectStore(STORE_PATIENTS).delete(id);
           tx.oncomplete = () => resolve();
           tx.onerror = (e) => reject(e);
         });
@@ -722,26 +873,29 @@
     };
 
     // =========================================================================
-    // 3. GLOBAL APP STATE
+    // 3. GLOBAL STATE & NAVIGATION
     // =========================================================================
     const AppState = {
-      clinicName: localStorage.getItem('estetiq_clinic_name') || 'Sua Clínica',
+      settings: { ...DEFAULT_SETTINGS },
+      loadedLogoImg: null,
       patients: [],
       activePatientId: null,
       // Camera state
       cameraMode: 'before', // 'before' | 'after'
       facingMode: 'environment',
-      lensZoom: 1, // 1 or 2
+      lensZoom: 1,
       opticalZoomSupported: false,
       torchOn: false,
       stream: null,
       contourMode: false,
       gyroActive: false,
-      currentPitch: 0, // vertical tilt relative to upright 90deg
-      currentRoll: 0,  // lateral tilt
-      // Comparison state
-      compareView: 'sbs', // 'sbs' | 'slider'
-      filterType: 'original', // 'original' | 'melasma' | 'body'
+      currentPitch: 0,
+      currentRoll: 0,
+      // Studio / Comparison state
+      compareLayout: 'stacked', // 'stacked' | 'side' | 'slider'
+      sliderAxis: 'horizontal', // 'horizontal' (left/right) | 'vertical' (top/bottom)
+      exportFormat: '4:5',      // '4:5' | '9:16'
+      filterType: 'original',   // 'original' | 'melasma' | 'body'
       filterIntensity: 75,
       normalizeLight: false,
       align: { zoom: 100, x: 0, y: 0, rot: 0 },
@@ -753,9 +907,6 @@
       return AppState.patients.find((p) => p.id === AppState.activePatientId) || null;
     }
 
-    // =========================================================================
-    // 4. SCREEN NAVIGATION
-    // =========================================================================
     function showScreen(name) {
       document.getElementById('screen-home').classList.toggle('hidden', name !== 'home');
       document.getElementById('screen-camera').classList.toggle('hidden', name !== 'camera');
@@ -763,28 +914,72 @@
       document.getElementById('screen-compare').classList.toggle('hidden', name !== 'compare');
       document.getElementById('screen-compare').classList.toggle('flex', name === 'compare');
 
-      if (name !== 'camera') {
-        stopCameraStream();
-      }
+      if (name !== 'camera') stopCameraStream();
       window.scrollTo(0, 0);
     }
 
     // =========================================================================
-    // 5. HOME SCREEN & PATIENT MANAGEMENT
+    // 4. CLINIC SETTINGS & HOME RENDERING
     // =========================================================================
-    function renderClinicName() {
-      document.getElementById('clinic-name-display').textContent = AppState.clinicName;
+    function syncClinicUI() {
+      const s = AppState.settings;
+      document.getElementById('clinic-name-display').textContent = s.clinicName || 'Sua Clínica';
+
+      // Header logo icon
+      const headerLogoBox = document.getElementById('header-logo-box');
+      if (s.clinicLogo) {
+        headerLogoBox.innerHTML = `<img src="${s.clinicLogo}" alt="Logo" class="w-full h-full object-contain p-1" />`;
+        const img = new Image();
+        img.onload = () => {
+          AppState.loadedLogoImg = img;
+          updateStudioWatermarksUI();
+        };
+        img.src = s.clinicLogo;
+      } else {
+        AppState.loadedLogoImg = null;
+        headerLogoBox.innerHTML = `
+          <svg class="w-5 h-5 text-champagne" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>`;
+        updateStudioWatermarksUI();
+      }
+    }
+
+    let tempLogoDataUrl = null;
+    function openClinicConfigModal() {
+      const s = AppState.settings;
+      tempLogoDataUrl = s.clinicLogo;
+      document.getElementById('input-clinic-name').value = s.clinicName || '';
+      document.getElementById('input-wm-center-enabled').checked = s.watermarkCenterEnabled;
+      document.getElementById('input-wm-opacity').value = s.watermarkOpacity;
+      document.getElementById('val-wm-opacity').textContent = `${s.watermarkOpacity}%`;
+      document.getElementById('input-footer-enabled').checked = s.footerSignatureEnabled;
+
+      renderModalLogoPreview(tempLogoDataUrl);
+
+      const modal = document.getElementById('modal-clinic');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderModalLogoPreview(dataUrl) {
+      const box = document.getElementById('logo-preview-box');
+      const removeBtn = document.getElementById('btn-remove-logo');
+      if (dataUrl) {
+        box.innerHTML = `<img src="${dataUrl}" alt="Preview Logo" class="w-full h-full object-contain p-1.5" />`;
+        removeBtn.classList.remove('hidden');
+      } else {
+        box.innerHTML = `<span class="text-[10px] text-zinc-500 text-center px-1">Sem logo</span>`;
+        removeBtn.classList.add('hidden');
+      }
     }
 
     function renderPatientList() {
       const listEl = document.getElementById('patient-list');
       const emptyEl = document.getElementById('empty-state');
-      const statTotal = document.getElementById('stat-total');
-      const statReady = document.getElementById('stat-ready');
-
-      statTotal.textContent = AppState.patients.length;
-      const readyCount = AppState.patients.filter((p) => p.beforePhoto && p.afterPhoto).length;
-      statReady.textContent = readyCount;
+      document.getElementById('stat-total').textContent = AppState.patients.length;
+      document.getElementById('stat-ready').textContent = AppState.patients.filter((p) => p.beforePhoto && p.afterPhoto).length;
 
       if (AppState.patients.length === 0) {
         listEl.innerHTML = '';
@@ -798,10 +993,11 @@
           const hasBefore = Boolean(p.beforePhoto);
           const hasAfter = Boolean(p.afterPhoto);
           const canCompare = hasBefore && hasAfter;
+          const bTorch = p.beforeMeta && p.beforeMeta.torchEnabled ? '⚡' : '';
+          const aTorch = p.afterMeta && p.afterMeta.torchEnabled ? '⚡' : '';
 
           return `
-            <article class="bg-graphite border border-borderSubtle rounded-3xl p-4 space-y-3.5 shadow-lg">
-              <!-- Card Header -->
+            <article class="bg-surface border border-borderSubtle rounded-3xl p-4 space-y-3.5 shadow-lg">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                   <h3 class="text-base font-semibold text-white truncate">${escapeHTML(p.name)}</h3>
@@ -823,8 +1019,8 @@
                   ${
                     hasBefore
                       ? `<img src="${p.beforePhoto}" alt="Antes" class="w-full h-full object-cover" />
-                         <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/70 text-[10px] font-semibold text-white">ANTES</span>
-                         <span class="absolute bottom-2 left-2 text-[10px] text-zinc-200 bg-black/50 px-1.5 py-0.5 rounded">${formatDateBR(p.beforeDate)}</span>`
+                         <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-[10px] font-semibold text-white">ANTES ${bTorch}</span>
+                         <span class="absolute bottom-2 left-2 text-[10px] text-zinc-200 bg-black/55 px-1.5 py-0.5 rounded">${formatDateBR(p.beforeMeta?.date)}</span>`
                       : `<div class="w-full h-full flex flex-col items-center justify-center text-zinc-500 group-hover:text-champagne transition-colors p-3 text-center">
                            <svg class="w-6 h-6 mb-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
                            <span class="text-xs font-medium">Tirar Antes</span>
@@ -836,8 +1032,8 @@
                   ${
                     hasAfter
                       ? `<img src="${p.afterPhoto}" alt="Depois" class="w-full h-full object-cover" />
-                         <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-champagne/90 text-[10px] font-bold text-obsidian">DEPOIS</span>
-                         <span class="absolute bottom-2 right-2 text-[10px] text-zinc-200 bg-black/50 px-1.5 py-0.5 rounded">${formatDateBR(p.afterDate)}</span>`
+                         <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-champagne/95 text-[10px] font-bold text-obsidian">DEPOIS ${aTorch}</span>
+                         <span class="absolute bottom-2 right-2 text-[10px] text-zinc-200 bg-black/55 px-1.5 py-0.5 rounded">${formatDateBR(p.afterMeta?.date)}</span>`
                       : `<div class="w-full h-full flex flex-col items-center justify-center text-zinc-500 group-hover:text-champagne transition-colors p-3 text-center">
                            <svg class="w-6 h-6 mb-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
                            <span class="text-xs font-medium">${hasBefore ? 'Tirar Depois (Fantasma)' : 'Tirar Depois'}</span>
@@ -846,20 +1042,20 @@
                 </div>
               </div>
 
-              <!-- Quick Action Buttons -->
+              <!-- Actions -->
               <div class="grid grid-cols-3 gap-2 pt-0.5">
-                <button data-cam-id="${p.id}" data-cam-mode="before" class="btn-open-cam py-2.5 px-2 rounded-xl bg-obsidian border border-borderSubtle text-xs font-medium text-zinc-200 hover:border-champagne/50 active:scale-95 transition-all">
+                <button data-cam-id="${p.id}" data-cam-mode="before" class="btn-open-cam py-2.5 px-2 rounded-xl bg-obsidian border border-borderSubtle text-[11px] font-medium text-zinc-200 hover:border-champagne/50 active:scale-95 transition-all">
                   ${hasBefore ? 'Refazer Antes' : 'Tirar Antes'}
                 </button>
-                <button data-cam-id="${p.id}" data-cam-mode="after" class="btn-open-cam py-2.5 px-2 rounded-xl bg-obsidian border border-borderSubtle text-xs font-medium text-zinc-200 hover:border-champagne/50 active:scale-95 transition-all">
+                <button data-cam-id="${p.id}" data-cam-mode="after" class="btn-open-cam py-2.5 px-2 rounded-xl bg-obsidian border border-borderSubtle text-[11px] font-medium text-zinc-200 hover:border-champagne/50 active:scale-95 transition-all">
                   ${hasAfter ? 'Refazer Depois' : 'Tirar Depois'}
                 </button>
-                <button data-compare-id="${p.id}" ${canCompare ? '' : 'disabled'} class="btn-open-compare py-2.5 px-2 rounded-xl text-xs font-semibold transition-all ${
+                <button data-compare-id="${p.id}" ${canCompare ? '' : 'disabled'} class="btn-open-compare py-2.5 px-2 rounded-xl text-[11px] font-semibold transition-all ${
                   canCompare
                     ? 'bg-champagne/15 border border-champagne/50 text-champagne hover:bg-champagne hover:text-obsidian active:scale-95'
                     : 'bg-obsidian/50 border border-borderSubtle/50 text-zinc-600 cursor-not-allowed'
                 }">
-                  Comparar
+                  Estúdio
                 </button>
               </div>
             </article>
@@ -867,32 +1063,15 @@
         })
         .join('');
 
-      // Attach listeners
       document.querySelectorAll('.btn-open-cam').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          openCamera(btn.dataset.camId, btn.dataset.camMode);
-        });
+        btn.addEventListener('click', () => openCamera(btn.dataset.camId, btn.dataset.camMode));
       });
-
       document.querySelectorAll('.btn-open-compare').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          if (!btn.disabled) openCompare(btn.dataset.compareId);
-        });
+        btn.addEventListener('click', () => { if (!btn.disabled) openCompare(btn.dataset.compareId); });
       });
-
       document.querySelectorAll('.btn-delete-patient').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          promptDeletePatient(btn.dataset.deleteId);
-        });
+        btn.addEventListener('click', () => promptDeletePatient(btn.dataset.deleteId));
       });
-    }
-
-    function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
     }
 
     let pendingDeleteId = null;
@@ -904,162 +1083,247 @@
     }
 
     // =========================================================================
-    // 6. SYNTHETIC DEMO GENERATOR (For instant testing of Melasma & Lighting)
+    // 5. DEMO MODE GENERATOR (Facial Melasma + Body Contouring + Optional Logo)
     // =========================================================================
-    async function loadDemoPatient() {
-      // Create two realistic synthetic clinical facial skin canvases (Before with visible melasma + warmer light, After with reduced melasma + slightly cooler light)
-      const makeSyntheticFace = (isAfter) => {
-        const w = 720, h = 960;
-        const c = document.createElement('canvas');
-        c.width = w;
-        c.height = h;
-        const ctx = c.getContext('2d');
+    function createDemoClinicLogo() {
+      const c = document.createElement('canvas');
+      c.width = 480;
+      c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 480, 160);
 
-        // Clinical studio backdrop
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-        bgGrad.addColorStop(0, isAfter ? '#262930' : '#2d2825');
-        bgGrad.addColorStop(1, isAfter ? '#16181d' : '#1b1816');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, w, h);
+      // Elegant minimalist gold diamond emblem
+      ctx.strokeStyle = '#E5C76B';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(240, 18);
+      ctx.lineTo(262, 40);
+      ctx.lineTo(240, 62);
+      ctx.lineTo(218, 40);
+      ctx.closePath();
+      ctx.stroke();
 
-        // Neck & Shoulders
-        ctx.fillStyle = isAfter ? '#c99c80' : '#d2a17e';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '600 34px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('CLÍNICA AURORA', 240, 112);
+
+      ctx.fillStyle = '#D4AF37';
+      ctx.font = '500 15px Inter, system-ui, sans-serif';
+      ctx.fillText('ESTÉTICA AVANÇADA', 240, 140);
+
+      return c.toDataURL('image/png');
+    }
+
+    function createDemoFacePhoto(isAfter) {
+      const w = 720, h = 960;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+      bgGrad.addColorStop(0, isAfter ? '#23262d' : '#2d2824');
+      bgGrad.addColorStop(1, '#141519');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Neck & shoulders
+      ctx.fillStyle = isAfter ? '#c99b7e' : '#d2a17c';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.92, 230, 140, 0, Math.PI, 0);
+      ctx.fill();
+      ctx.fillRect(w / 2 - 68, h * 0.64, 136, 170);
+
+      // Face oval
+      const skinGrad = ctx.createRadialGradient(w * 0.46, h * 0.36, 30, w * 0.5, h * 0.44, 290);
+      if (isAfter) {
+        skinGrad.addColorStop(0, '#e8c1a7');
+        skinGrad.addColorStop(0.65, '#d4a385');
+        skinGrad.addColorStop(1, '#a7775c');
+      } else {
+        skinGrad.addColorStop(0, '#f2c8a4');
+        skinGrad.addColorStop(0.65, '#dca982');
+        skinGrad.addColorStop(1, '#ac7957');
+      }
+      ctx.fillStyle = skinGrad;
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.43, 195, 255, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair
+      ctx.fillStyle = '#241b16';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.23, 212, 125, 0, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.fill();
+
+      // Eyebrows & relaxed eyes
+      ctx.strokeStyle = '#3d2b20';
+      ctx.lineWidth = 9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.31, h * 0.35);
+      ctx.quadraticCurveTo(w * 0.38, h * 0.33, w * 0.44, h * 0.355);
+      ctx.moveTo(w * 0.69, h * 0.35);
+      ctx.quadraticCurveTo(w * 0.62, h * 0.33, w * 0.56, h * 0.355);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#473026';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.32, h * 0.40);
+      ctx.quadraticCurveTo(w * 0.38, h * 0.415, w * 0.44, h * 0.40);
+      ctx.moveTo(w * 0.56, h * 0.40);
+      ctx.quadraticCurveTo(w * 0.62, h * 0.415, w * 0.68, h * 0.40);
+      ctx.stroke();
+
+      // Nose & lips
+      ctx.fillStyle = 'rgba(130, 82, 58, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.50, 22, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = isAfter ? '#b86f68' : '#b26b62';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.585, 50, 17, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Melasma patches
+      const spots = [
+        { x: w * 0.34, y: h * 0.47, rx: 46, ry: 28, a: isAfter ? 0.07 : 0.33 },
+        { x: w * 0.37, y: h * 0.50, rx: 30, ry: 22, a: isAfter ? 0.06 : 0.28 },
+        { x: w * 0.66, y: h * 0.47, rx: 48, ry: 30, a: isAfter ? 0.08 : 0.34 },
+        { x: w * 0.63, y: h * 0.51, rx: 32, ry: 20, a: isAfter ? 0.06 : 0.26 },
+        { x: w * 0.48, y: h * 0.29, rx: 56, ry: 22, a: isAfter ? 0.05 : 0.25 },
+      ];
+      spots.forEach((s) => {
+        const g = ctx.createRadialGradient(s.x, s.y, 2, s.x, s.y, s.rx);
+        g.addColorStop(0, `rgba(108, 56, 30, ${s.a})`);
+        g.addColorStop(1, 'rgba(125, 68, 38, 0)');
+        ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.ellipse(w / 2, h * 0.92, 230, 140, 0, Math.PI, 0);
+        ctx.ellipse(s.x, s.y, s.rx, s.ry, 0.12, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillRect(w / 2 - 68, h * 0.64, 136, 170);
+      });
 
-        // Head / Face Oval with soft studio lighting gradient
-        const skinGrad = ctx.createRadialGradient(w * 0.46, h * 0.36, 30, w * 0.5, h * 0.44, 290);
-        if (isAfter) {
-          skinGrad.addColorStop(0, '#e9c3a9');
-          skinGrad.addColorStop(0.65, '#d5a486');
-          skinGrad.addColorStop(1, '#a9795e');
-        } else {
-          // Slightly warmer & brighter room lighting on Before to test Light Normalization
-          skinGrad.addColorStop(0, '#f2c9a6');
-          skinGrad.addColorStop(0.65, '#dcab84');
-          skinGrad.addColorStop(1, '#ad7b59');
-        }
-        ctx.fillStyle = skinGrad;
-        ctx.beginPath();
-        ctx.ellipse(w / 2, h * 0.43, 195, 255, 0, 0, Math.PI * 2);
-        ctx.fill();
+      return c.toDataURL('image/jpeg', 0.9);
+    }
 
-        // Subtle Hair frame
-        ctx.fillStyle = '#241b16';
-        ctx.beginPath();
-        ctx.ellipse(w / 2, h * 0.23, 212, 125, 0, Math.PI * 1.05, Math.PI * 1.95);
-        ctx.fill();
+    function createDemoBodyPhoto(isAfter) {
+      const w = 720, h = 960;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
 
-        // Eyebrows
-        ctx.strokeStyle = '#3d2b20';
-        ctx.lineWidth = 9;
+      // Clinical dark wall
+      ctx.fillStyle = isAfter ? '#1c1f24' : '#24211e';
+      ctx.fillRect(0, 0, w, h);
+
+      // Torso silhouette (narrower waist & firmer contour in After)
+      const waistHalf = isAfter ? 148 : 182;
+      const hipHalf = isAfter ? 205 : 228;
+
+      const skinGrad = ctx.createLinearGradient(w * 0.25, 0, w * 0.75, 0);
+      skinGrad.addColorStop(0, '#9e6f54');
+      skinGrad.addColorStop(0.5, isAfter ? '#deb195' : '#e6b793');
+      skinGrad.addColorStop(1, '#98694e');
+      ctx.fillStyle = skinGrad;
+
+      ctx.beginPath();
+      ctx.moveTo(w / 2 - 195, h * 0.08);
+      ctx.bezierCurveTo(w / 2 - waistHalf, h * 0.38, w / 2 - waistHalf, h * 0.50, w / 2 - hipHalf, h * 0.75);
+      ctx.lineTo(w / 2 - hipHalf + 10, h * 0.96);
+      ctx.lineTo(w / 2 + hipHalf - 10, h * 0.96);
+      ctx.lineTo(w / 2 + hipHalf, h * 0.75);
+      ctx.bezierCurveTo(w / 2 + waistHalf, h * 0.50, w / 2 + waistHalf, h * 0.38, w / 2 + 195, h * 0.08);
+      ctx.closePath();
+      ctx.fill();
+
+      // Belly button
+      ctx.fillStyle = 'rgba(100, 60, 40, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(w / 2, h * 0.52, 8, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Abdominal contour lines (more defined in After, softer lower fold in Before)
+      if (!isAfter) {
+        const foldGrad = ctx.createLinearGradient(0, h * 0.58, 0, h * 0.68);
+        foldGrad.addColorStop(0, 'rgba(110, 65, 42, 0)');
+        foldGrad.addColorStop(0.5, 'rgba(110, 65, 42, 0.28)');
+        foldGrad.addColorStop(1, 'rgba(110, 65, 42, 0)');
+        ctx.fillStyle = foldGrad;
+        ctx.fillRect(w / 2 - 150, h * 0.58, 300, 90);
+      } else {
+        ctx.strokeStyle = 'rgba(120, 75, 50, 0.22)';
+        ctx.lineWidth = 10;
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(w * 0.31, h * 0.35);
-        ctx.quadraticCurveTo(w * 0.38, h * 0.33, w * 0.44, h * 0.355);
-        ctx.moveTo(w * 0.69, h * 0.35);
-        ctx.quadraticCurveTo(w * 0.62, h * 0.33, w * 0.56, h * 0.355);
+        ctx.moveTo(w / 2, h * 0.24);
+        ctx.lineTo(w / 2, h * 0.48);
         ctx.stroke();
+      }
 
-        // Closed/relaxed clinical eyes
-        ctx.strokeStyle = '#473026';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(w * 0.32, h * 0.40);
-        ctx.quadraticCurveTo(w * 0.38, h * 0.415, w * 0.44, h * 0.40);
-        ctx.moveTo(w * 0.56, h * 0.40);
-        ctx.quadraticCurveTo(w * 0.62, h * 0.415, w * 0.68, h * 0.40);
-        ctx.stroke();
+      // Clinical bikini/underwear band at bottom
+      ctx.fillStyle = '#121216';
+      ctx.fillRect(w / 2 - hipHalf - 10, h * 0.74, (hipHalf + 10) * 2, h * 0.24);
 
-        // Subtle Nose shadow & bridge highlight
-        ctx.fillStyle = 'rgba(130, 82, 58, 0.22)';
-        ctx.beginPath();
-        ctx.ellipse(w / 2, h * 0.50, 22, 12, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = 'rgba(255, 240, 225, 0.28)';
-        ctx.beginPath();
-        ctx.ellipse(w / 2, h * 0.45, 9, 44, 0, 0, Math.PI * 2);
-        ctx.fill();
+      return c.toDataURL('image/jpeg', 0.9);
+    }
 
-        // Lips
-        ctx.fillStyle = isAfter ? '#b86f68' : '#b26b62';
-        ctx.beginPath();
-        ctx.ellipse(w / 2, h * 0.585, 50, 17, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Melasma / Hyperpigmentation patches (Cheeks & Forehead)
-        // Strong in Before, significantly faded (~70% clearer) in After
-        const spots = [
-          { x: w * 0.34, y: h * 0.47, rx: 46, ry: 28, a: isAfter ? 0.08 : 0.32 },
-          { x: w * 0.37, y: h * 0.50, rx: 30, ry: 22, a: isAfter ? 0.07 : 0.28 },
-          { x: w * 0.66, y: h * 0.47, rx: 48, ry: 30, a: isAfter ? 0.09 : 0.34 },
-          { x: w * 0.63, y: h * 0.51, rx: 32, ry: 20, a: isAfter ? 0.06 : 0.26 },
-          { x: w * 0.48, y: h * 0.29, rx: 56, ry: 22, a: isAfter ? 0.06 : 0.24 },
-          { x: w * 0.54, y: h * 0.30, rx: 36, ry: 16, a: isAfter ? 0.05 : 0.22 },
-          // Fine freckles / pigment clusters
-          { x: w * 0.32, y: h * 0.45, rx: 14, ry: 12, a: isAfter ? 0.06 : 0.28 },
-          { x: w * 0.68, y: h * 0.45, rx: 16, ry: 12, a: isAfter ? 0.07 : 0.29 },
-        ];
-
-        spots.forEach((s) => {
-          const g = ctx.createRadialGradient(s.x, s.y, 2, s.x, s.y, s.rx);
-          g.addColorStop(0, `rgba(110, 58, 32, ${s.a})`);
-          g.addColorStop(0.6, `rgba(125, 68, 38, ${s.a * 0.6})`);
-          g.addColorStop(1, 'rgba(125, 68, 38, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.ellipse(s.x, s.y, s.rx, s.ry, 0.15, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        // Subtle skin pore/grain texture
-        ctx.fillStyle = 'rgba(90, 50, 30, 0.04)';
-        for (let i = 0; i < 650; i++) {
-          const px = w * 0.26 + Math.random() * w * 0.48;
-          const py = h * 0.22 + Math.random() * h * 0.44;
-          ctx.fillRect(px, py, 2, 2);
-        }
-
-        return c.toDataURL('image/jpeg', 0.9);
-      };
-
+    async function loadDemoMode() {
       const now = Date.now();
-      const thirtyDaysAgo = now - 30 * 24 * 60 * 60 * 1000;
-      const demoPatient = {
-        id: 'demo_' + now,
+      const d30 = now - 30 * 24 * 60 * 60 * 1000;
+
+      // If no clinic logo yet, set a tasteful demo logo so user can immediately see dual watermarks
+      if (!AppState.settings.clinicLogo) {
+        AppState.settings.clinicName = 'Clínica Aurora';
+        AppState.settings.clinicLogo = createDemoClinicLogo();
+        await Storage.saveSettings(AppState.settings);
+        syncClinicUI();
+      }
+
+      const demoFace = {
+        id: 'demo_face_' + now,
         name: 'Camila Rocha (Demo)',
-        region: 'Rosto / Melasma',
+        region: 'Rosto',
         protocol: 'Lavieen',
-        createdAt: now,
-        beforePhoto: makeSyntheticFace(false),
-        beforeDate: new Date(thirtyDaysAgo).toISOString(),
-        beforeAngle: { pitch: 0, roll: 0 },
-        afterPhoto: makeSyntheticFace(true),
-        afterDate: new Date(now).toISOString(),
-        afterAngle: { pitch: 0, roll: 0 },
+        createdAt: now + 1,
+        beforePhoto: createDemoFacePhoto(false),
+        beforeMeta: { date: new Date(d30).toISOString(), torchEnabled: true, zoom: 2, pitchAngle: 0, rollAngle: 0 },
+        afterPhoto: createDemoFacePhoto(true),
+        afterMeta: { date: new Date(now).toISOString(), torchEnabled: true, zoom: 2, pitchAngle: 0, rollAngle: 0 },
       };
 
-      await Storage.save(demoPatient);
-      AppState.patients = await Storage.getAll();
+      const demoBody = {
+        id: 'demo_body_' + now,
+        name: 'Fernanda Alves (Demo)',
+        region: 'Abdômen/Flancos',
+        protocol: 'HiPro',
+        createdAt: now,
+        beforePhoto: createDemoBodyPhoto(false),
+        beforeMeta: { date: new Date(d30).toISOString(), torchEnabled: false, zoom: 1, pitchAngle: 0, rollAngle: 0 },
+        afterPhoto: createDemoBodyPhoto(true),
+        afterMeta: { date: new Date(now).toISOString(), torchEnabled: false, zoom: 1, pitchAngle: 0, rollAngle: 0 },
+      };
+
+      await Storage.savePatient(demoFace);
+      await Storage.savePatient(demoBody);
+      AppState.patients = await Storage.getAllPatients();
       renderPatientList();
-      showToast('Exemplo clínico carregado! Toque em "Comparar".', 'success');
+      showToast('Modo Demo carregado (Facial + Corporal + Logo)!', 'success');
     }
 
     // =========================================================================
-    // 7. CLINICAL CAMERA ENGINE (Ghost Overlay, Sobel Edge, Gyro, Torch, Zoom)
+    // 6. SMART CLINICAL CAMERA ENGINE
     // =========================================================================
     async function openCamera(patientId, mode) {
       AppState.activePatientId = patientId;
       AppState.cameraMode = mode;
       AppState.contourMode = false;
-      AppState.torchOn = false;
 
       const patient = getActivePatient();
       if (!patient) return;
 
-      // Update camera header UI
       const badge = document.getElementById('cam-badge-mode');
       badge.textContent = mode === 'before' ? 'ANTES' : 'DEPOIS';
       badge.className =
@@ -1070,11 +1334,24 @@
       document.getElementById('cam-region-label').textContent = patient.region;
       document.getElementById('cam-patient-name').textContent = patient.name;
 
-      // Auto-select lens based on region (2x Facial for Rosto, 1x Corporal otherwise)
-      const isFacial = patient.region.toLowerCase().includes('rosto');
-      setLensZoom(isFacial ? 2 : 1, false);
+      // Replicate Zoom & Torch memory from 'Antes' if taking 'Depois'
+      const torchBanner = document.getElementById('torch-memory-banner');
+      if (mode === 'after' && patient.beforeMeta) {
+        const savedZoom = patient.beforeMeta.zoom || (patient.region === 'Rosto' ? 2 : 1);
+        setLensZoom(savedZoom, false);
+        AppState.torchOn = Boolean(patient.beforeMeta.torchEnabled);
+        torchBanner.textContent = AppState.torchOn
+          ? '⚡ Lanterna ligada (igual ao Antes)'
+          : 'Lanterna desligada (igual ao Antes)';
+        torchBanner.classList.remove('hidden');
+      } else {
+        setLensZoom(patient.region === 'Rosto' ? 2 : 1, false);
+        AppState.torchOn = false;
+        torchBanner.classList.add('hidden');
+      }
+      updateTorchUI();
 
-      // Setup Ghost Overlay if taking 'after' and 'before' exists
+      // Ghost Overlay Setup
       const ghostControls = document.getElementById('ghost-controls');
       const ghostImg = document.getElementById('ghost-image');
       const contourCanvas = document.getElementById('ghost-contour-canvas');
@@ -1082,7 +1359,7 @@
 
       contourCanvas.classList.add('hidden');
       contourBtn.classList.remove('bg-champagne', 'text-obsidian', 'border-champagne');
-      contourBtn.classList.add('bg-graphiteLight', 'text-zinc-300', 'border-borderSubtle');
+      contourBtn.classList.add('bg-surfaceLight', 'text-zinc-300', 'border-borderSubtle');
 
       if (mode === 'after' && patient.beforePhoto) {
         ghostControls.classList.remove('hidden');
@@ -1091,7 +1368,6 @@
         document.getElementById('slider-ghost-opacity').value = 35;
         document.getElementById('ghost-opacity-val').textContent = '35%';
         ghostImg.style.opacity = '0.35';
-        // Pre-compute Sobel contour in background
         buildSobelContour(patient.beforePhoto, contourCanvas);
       } else {
         ghostControls.classList.add('hidden');
@@ -1104,7 +1380,7 @@
     }
 
     async function startCameraStream() {
-      stopCameraStream();
+      stopCameraStream(false);
       const video = document.getElementById('camera-video');
       const fallbackMsg = document.getElementById('camera-fallback-msg');
 
@@ -1114,26 +1390,18 @@
       }
 
       try {
-        const constraints = {
+        const stream = await navigator.mediaDevices.getUserMedia({
           audio: false,
           video: {
             facingMode: { ideal: AppState.facingMode },
             width: { ideal: 1920 },
             height: { ideal: 1440 },
           },
-        };
-        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        });
         AppState.stream = stream;
         video.srcObject = stream;
         fallbackMsg.classList.add('hidden');
 
-        // Mirror preview only when using front camera
-        video.style.transform =
-          AppState.facingMode === 'user'
-            ? `scaleX(-1) scale(${AppState.opticalZoomSupported ? 1 : AppState.lensZoom})`
-            : `scale(${AppState.opticalZoomSupported ? 1 : AppState.lensZoom})`;
-
-        // Check optical zoom capability
         const track = stream.getVideoTracks()[0];
         if (track && typeof track.getCapabilities === 'function') {
           const caps = track.getCapabilities();
@@ -1144,44 +1412,49 @@
             AppState.opticalZoomSupported = false;
             applyDigitalPreviewZoom();
           }
+
+          // Automatically replicate torch state if desired
+          if (AppState.torchOn && caps.torch) {
+            try {
+              await track.applyConstraints({ advanced: [{ torch: true }] });
+            } catch {
+              // Ignore if browser blocks automatic torch
+            }
+          }
+        } else {
+          applyDigitalPreviewZoom();
         }
-      } catch (err) {
-        console.warn('Camera access failed:', err);
+      } catch {
         fallbackMsg.classList.remove('hidden');
-        showToast('Permita o acesso à câmera ou use o botão Galeria.', 'warn');
+        showToast('Câmera indisponível. Use o botão Galeria abaixo.', 'warn');
       }
     }
 
-    function stopCameraStream() {
+    function stopCameraStream(resetTorch = true) {
       if (AppState.stream) {
         AppState.stream.getTracks().forEach((t) => t.stop());
         AppState.stream = null;
       }
-      AppState.torchOn = false;
-      updateTorchUI();
+      if (resetTorch) {
+        AppState.torchOn = false;
+        updateTorchUI();
+      }
     }
 
     function setLensZoom(zoomVal, notify = true) {
       AppState.lensZoom = zoomVal;
       const btn1x = document.getElementById('btn-lens-1x');
       const btn2x = document.getElementById('btn-lens-2x');
-
       if (zoomVal === 1) {
         btn1x.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-champagne text-obsidian transition-all';
-        btn2x.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-graphite border border-borderSubtle text-zinc-300 transition-all';
+        btn2x.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-surface border border-borderSubtle text-zinc-300 transition-all';
       } else {
         btn2x.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-champagne text-obsidian transition-all';
-        btn1x.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-graphite border border-borderSubtle text-zinc-300 transition-all';
+        btn1x.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-surface border border-borderSubtle text-zinc-300 transition-all';
       }
-
-      if (AppState.opticalZoomSupported && AppState.stream) {
-        applyCameraZoom(zoomVal);
-      } else {
-        applyDigitalPreviewZoom();
-      }
-      if (notify) {
-        showToast(zoomVal === 2 ? 'Enquadramento 2x Facial ativado' : 'Enquadramento 1x Corporal ativado');
-      }
+      if (AppState.opticalZoomSupported && AppState.stream) applyCameraZoom(zoomVal);
+      else applyDigitalPreviewZoom();
+      if (notify) showToast(zoomVal === 2 ? 'Zoom 2x Facial' : 'Zoom 1x Corporal');
     }
 
     async function applyCameraZoom(zoomVal) {
@@ -1192,8 +1465,7 @@
         if (caps.zoom) {
           const clamped = Math.min(Math.max(zoomVal, caps.zoom.min), caps.zoom.max);
           await track.applyConstraints({ advanced: [{ zoom: clamped }] });
-          const video = document.getElementById('camera-video');
-          video.style.transform = AppState.facingMode === 'user' ? 'scaleX(-1)' : 'none';
+          document.getElementById('camera-video').style.transform = AppState.facingMode === 'user' ? 'scaleX(-1)' : 'none';
         }
       } catch {
         AppState.opticalZoomSupported = false;
@@ -1203,33 +1475,32 @@
 
     function applyDigitalPreviewZoom() {
       const video = document.getElementById('camera-video');
-      const scale = AppState.lensZoom;
-      video.style.transform =
-        AppState.facingMode === 'user' ? `scaleX(-1) scale(${scale})` : `scale(${scale})`;
+      const s = AppState.lensZoom;
+      video.style.transform = AppState.facingMode === 'user' ? `scaleX(-1) scale(${s})` : `scale(${s})`;
     }
 
     async function toggleTorch() {
-      if (!AppState.stream) {
-        showToast('Câmera não iniciada.', 'warn');
-        return;
+      AppState.torchOn = !AppState.torchOn;
+      updateTorchUI();
+
+      // Update banner if visible
+      const banner = document.getElementById('torch-memory-banner');
+      if (!banner.classList.contains('hidden')) {
+        banner.textContent = AppState.torchOn ? '⚡ Lanterna ligada (manual)' : 'Lanterna desligada (manual)';
       }
+
+      if (!AppState.stream) return;
       const track = AppState.stream.getVideoTracks()[0];
       if (!track) return;
-
       const caps = typeof track.getCapabilities === 'function' ? track.getCapabilities() : {};
       if (!caps.torch) {
-        showToast('Lanterna contínua não suportada neste dispositivo/navegador.', 'warn');
+        showToast('Lanterna não suportada neste navegador (estado memorizado).', 'info');
         return;
       }
-
       try {
-        AppState.torchOn = !AppState.torchOn;
         await track.applyConstraints({ advanced: [{ torch: AppState.torchOn }] });
-        updateTorchUI();
       } catch {
-        AppState.torchOn = false;
-        updateTorchUI();
-        showToast('Não foi possível ativar a lanterna.', 'warn');
+        showToast('Não foi possível alternar a lanterna física.', 'warn');
       }
     }
 
@@ -1244,7 +1515,7 @@
       }
     }
 
-    // Fast Sobel Edge Detection for Neon Ghost Contour Mode
+    // Sobel Edge Detection for Neon Ghost Contour
     function buildSobelContour(dataUrl, targetCanvas) {
       const img = new Image();
       img.onload = () => {
@@ -1255,10 +1526,8 @@
         const ctx = targetCanvas.getContext('2d', { willReadFrequently: true });
         ctx.drawImage(img, 0, 0, w, h);
 
-        const src = ctx.getImageData(0, 0, w, h);
-        const data = src.data;
+        const data = ctx.getImageData(0, 0, w, h).data;
         const gray = new Float32Array(w * h);
-
         for (let i = 0; i < w * h; i++) {
           const idx = i * 4;
           gray[i] = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
@@ -1266,25 +1535,17 @@
 
         const out = ctx.createImageData(w, h);
         const od = out.data;
-
         for (let y = 1; y < h - 1; y++) {
           for (let x = 1; x < w - 1; x++) {
             const i = y * w + x;
-            const gx =
-              -gray[i - w - 1] + gray[i - w + 1] -
-              2 * gray[i - 1] + 2 * gray[i + 1] -
-              gray[i + w - 1] + gray[i + w + 1];
-            const gy =
-              -gray[i - w - 1] - 2 * gray[i - w] - gray[i - w + 1] +
-              gray[i + w - 1] + 2 * gray[i + w] + gray[i + w + 1];
-
+            const gx = -gray[i - w - 1] + gray[i - w + 1] - 2 * gray[i - 1] + 2 * gray[i + 1] - gray[i + w - 1] + gray[i + w + 1];
+            const gy = -gray[i - w - 1] - 2 * gray[i - w] - gray[i - w + 1] + gray[i + w - 1] + 2 * gray[i + w] + gray[i + w + 1];
             const mag = Math.sqrt(gx * gx + gy * gy);
             const oIdx = i * 4;
             if (mag > 42) {
-              // Luminous clinical champagne/cyan neon contour
-              od[oIdx] = 229;     // R
-              od[oIdx + 1] = 199; // G
-              od[oIdx + 2] = 107; // B
+              od[oIdx] = 229;
+              od[oIdx + 1] = 199;
+              od[oIdx + 2] = 107;
               od[oIdx + 3] = Math.min(255, mag * 1.9);
             } else {
               od[oIdx + 3] = 0;
@@ -1296,13 +1557,12 @@
       img.src = dataUrl;
     }
 
-    // Gyroscope Clinical Level
+    // Gyroscope Clinical Level (±1.5° emerald lock)
     async function enableGyroscope() {
       if (typeof DeviceOrientationEvent === 'undefined') {
-        showToast('Sensor giroscópio não disponível neste dispositivo.', 'warn');
+        showToast('Giroscópio indisponível neste dispositivo.', 'warn');
         return;
       }
-
       if (typeof DeviceOrientationEvent.requestPermission === 'function') {
         try {
           const res = await DeviceOrientationEvent.requestPermission();
@@ -1310,93 +1570,82 @@
             showToast('Permissão de movimento negada.', 'warn');
             return;
           }
-        } catch (err) {
-          showToast('Toque novamente para permitir o sensor de nível.', 'warn');
+        } catch {
+          showToast('Toque novamente para permitir o sensor.', 'warn');
           return;
         }
       }
-
       if (!AppState.gyroActive) {
         window.addEventListener('deviceorientation', handleDeviceOrientation);
         AppState.gyroActive = true;
-        document.getElementById('btn-enable-gyro').textContent = 'Nível ON';
-        document.getElementById('btn-enable-gyro').classList.add('border-emeraldClinical', 'text-emeraldClinical');
+        const btn = document.getElementById('btn-enable-gyro');
+        btn.textContent = 'Nível ON';
+        btn.classList.add('border-emeraldClinical', 'text-emeraldClinical');
         showToast('Nível clínico ativado!', 'success');
       }
     }
 
     function handleDeviceOrientation(e) {
       if (e.beta === null || e.gamma === null) return;
-
-      // Upright smartphone held vertically in portrait has beta ≈ 90°, gamma ≈ 0°
-      const pitch = e.beta - 90; // 0° means perfectly vertical
-      const roll = e.gamma;      // 0° means perfectly level horizontally
-
+      const pitch = e.beta - 90;
+      const roll = e.gamma;
       AppState.currentPitch = pitch;
       AppState.currentRoll = roll;
 
       const patient = getActivePatient();
       let targetPitch = 0;
       let targetRoll = 0;
-      let comparingToBefore = false;
+      let matchingBefore = false;
 
-      if (AppState.cameraMode === 'after' && patient && patient.beforeAngle) {
-        targetPitch = patient.beforeAngle.pitch || 0;
-        targetRoll = patient.beforeAngle.roll || 0;
-        comparingToBefore = true;
+      if (AppState.cameraMode === 'after' && patient && patient.beforeMeta) {
+        targetPitch = patient.beforeMeta.pitchAngle || 0;
+        targetRoll = patient.beforeMeta.rollAngle || 0;
+        matchingBefore = true;
       }
 
       const dPitch = pitch - targetPitch;
       const dRoll = roll - targetRoll;
-      const isAligned = Math.abs(dPitch) <= 2.0 && Math.abs(dRoll) <= 2.0;
+      const isAligned = Math.abs(dPitch) <= 1.5 && Math.abs(dRoll) <= 1.5;
 
       const badge = document.getElementById('gyro-badge');
       const ring = document.getElementById('gyro-ring');
       const bubble = document.getElementById('gyro-bubble');
       const readout = document.getElementById('gyro-readout');
 
-      // Clamp visual offset for bubble
       const ty = Math.max(-36, Math.min(36, dPitch * 2.2));
       const rot = Math.max(-35, Math.min(35, -dRoll));
       bubble.style.transform = `translateY(${ty}px) rotate(${rot}deg)`;
-
-      readout.textContent = `V: ${dPitch >= 0 ? '+' : ''}${dPitch.toFixed(1)}°  |  H: ${dRoll >= 0 ? '+' : ''}${dRoll.toFixed(1)}°`;
+      readout.textContent = `Pitch: ${dPitch >= 0 ? '+' : ''}${dPitch.toFixed(1)}°  |  Roll: ${dRoll >= 0 ? '+' : ''}${dRoll.toFixed(1)}°`;
 
       if (isAligned) {
-        badge.textContent = comparingToBefore ? 'ALINHADO AO ANTES' : 'ALINHADO 0°';
+        badge.textContent = matchingBefore ? 'ALINHADO AO ANTES (±1.5°)' : 'ALINHADO 0°';
         badge.className = 'mb-4 px-3 py-1 rounded-full bg-emeraldClinical text-obsidian text-[11px] font-bold tracking-wider shadow-lg shadow-emeraldClinical/40 transition-colors';
-        ring.className = 'relative w-28 h-28 rounded-full border-2 border-emeraldClinical flex items-center justify-center transition-colors duration-150 shadow-[0_0_20px_rgba(16,185,129,0.35)]';
+        ring.className = 'relative w-28 h-28 rounded-full border-2 border-emeraldClinical flex items-center justify-center transition-colors duration-150 shadow-[0_0_20px_rgba(16,185,129,0.4)]';
         bubble.className = 'absolute w-16 h-0.5 bg-emeraldClinical rounded-full transition-transform duration-75 shadow-[0_0_10px_rgba(16,185,129,0.9)]';
       } else {
         badge.textContent = 'AJUSTE A INCLINAÇÃO';
         badge.className = 'mb-4 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[11px] font-semibold tracking-wider text-zinc-200 transition-colors';
         ring.className = 'relative w-28 h-28 rounded-full border-2 border-white/30 flex items-center justify-center transition-colors duration-150';
-        bubble.className = 'absolute w-16 h-0.5 bg-champagne rounded-full transition-transform duration-75 shadow-[0_0_8px_rgba(212,175,55,0.8)]';
+        bubble.className = 'absolute w-16 h-0.5 bg-champagne rounded-full transition-transform duration-75 shadow-[0_0_8px_rgba(212,175,55,0.85)]';
       }
     }
 
-    // Capture Photo from Live Video (cropped to 3:4 clinical portrait ratio)
     async function captureFromCamera() {
       const video = document.getElementById('camera-video');
       if (!video.videoWidth || !video.videoHeight) {
-        showToast('Aguardando câmera ou use a Galeria.', 'warn');
+        showToast('Aguardando câmera ou use o botão Galeria.', 'warn');
         return;
       }
-
-      // Flash feedback
       const flash = document.getElementById('shutter-flash');
       flash.style.opacity = '0.85';
       setTimeout(() => (flash.style.opacity = '0'), 140);
 
       const vw = video.videoWidth;
       const vh = video.videoHeight;
-
-      // Apply digital zoom crop if optical zoom isn't active
       const digitalZoom = AppState.opticalZoomSupported ? 1 : AppState.lensZoom;
       const cropW = vw / digitalZoom;
       const cropH = vh / digitalZoom;
 
-      // Target 3:4 portrait aspect ratio
       const targetRatio = 3 / 4;
       let sx, sy, sw, sh;
       if (cropW / cropH > targetRatio) {
@@ -1409,52 +1658,30 @@
       sx = (vw - sw) / 2;
       sy = (vh - sh) / 2;
 
-      const outW = 1080;
-      const outH = 1440;
       const canvas = document.createElement('canvas');
-      canvas.width = outW;
-      canvas.height = outH;
+      canvas.width = 1080;
+      canvas.height = 1440;
       const ctx = canvas.getContext('2d');
-
       if (AppState.facingMode === 'user') {
-        ctx.translate(outW, 0);
+        ctx.translate(1080, 0);
         ctx.scale(-1, 1);
       }
-      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, outW, outH);
-
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
-      await saveCapturedPhoto(dataUrl);
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, 1080, 1440);
+      await saveCapturedPhoto(canvas.toDataURL('image/jpeg', 0.92));
     }
 
-    // Import from Gallery fallback (normalized to 3:4 portrait)
     function handleGalleryFile(file) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = async () => {
-          const targetRatio = 3 / 4;
-          let sx, sy, sw, sh;
-          if (img.width / img.height > targetRatio) {
-            sh = img.height;
-            sw = sh * targetRatio;
-          } else {
-            sw = img.width;
-            sh = sw / targetRatio;
-          }
-          sx = (img.width - sw) / 2;
-          sy = (img.height - sh) / 2;
-
-          const outW = 1080;
-          const outH = 1440;
           const canvas = document.createElement('canvas');
-          canvas.width = outW;
-          canvas.height = outH;
+          canvas.width = 1080;
+          canvas.height = 1440;
           const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
-
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
-          await saveCapturedPhoto(dataUrl);
+          drawCover(ctx, img, 1080, 1440);
+          await saveCapturedPhoto(canvas.toDataURL('image/jpeg', 0.92));
         };
         img.src = e.target.result;
       };
@@ -1465,190 +1692,34 @@
       const patient = getActivePatient();
       if (!patient) return;
 
-      const angleSnapshot = AppState.gyroActive
-        ? { pitch: Number(AppState.currentPitch.toFixed(1)), roll: Number(AppState.currentRoll.toFixed(1)) }
-        : { pitch: 0, roll: 0 };
+      const meta = {
+        date: new Date().toISOString(),
+        torchEnabled: AppState.torchOn,
+        zoom: AppState.lensZoom,
+        pitchAngle: AppState.gyroActive ? Number(AppState.currentPitch.toFixed(1)) : 0,
+        rollAngle: AppState.gyroActive ? Number(AppState.currentRoll.toFixed(1)) : 0,
+      };
 
       if (AppState.cameraMode === 'before') {
         patient.beforePhoto = dataUrl;
-        patient.beforeDate = new Date().toISOString();
-        patient.beforeAngle = angleSnapshot;
+        patient.beforeMeta = meta;
       } else {
         patient.afterPhoto = dataUrl;
-        patient.afterDate = new Date().toISOString();
-        patient.afterAngle = angleSnapshot;
+        patient.afterMeta = meta;
       }
 
-      await Storage.save(patient);
-      AppState.patients = await Storage.getAll();
+      await Storage.savePatient(patient);
+      AppState.patients = await Storage.getAllPatients();
       renderPatientList();
-
       showToast(`Foto "${AppState.cameraMode === 'before' ? 'Antes' : 'Depois'}" salva em HD!`, 'success');
 
-      // If both photos now exist, go straight to Comparison screen!
-      if (patient.beforePhoto && patient.afterPhoto) {
-        openCompare(patient.id);
-      } else {
-        showScreen('home');
-      }
+      if (patient.beforePhoto && patient.afterPhoto) openCompare(patient.id);
+      else showScreen('home');
     }
 
     // =========================================================================
-    // 8. IMAGE PROCESSING PIPELINE (Normalization + Clinical Filters)
+    // 7. IMAGE PROCESSING PIPELINE (Normalization + Clinical Filters)
     // =========================================================================
-
-    /**
-     * Computes average RGB luminance/channel stats of an ImageData
-     */
-    function computeChannelStats(imgData) {
-      const d = imgData.data;
-      let r = 0, g = 0, b = 0;
-      const step = 16; // sample every 4th pixel for speed
-      let count = 0;
-      for (let i = 0; i < d.length; i += step) {
-        r += d[i];
-        g += d[i + 1];
-        b += d[i + 2];
-        count++;
-      }
-      return { r: r / count || 1, g: g / count || 1, b: b / count || 1 };
-    }
-
-    /**
-     * Normalizes 'after' ImageData RGB balance & brightness to match 'before' stats
-     */
-    function applyLightNormalization(afterData, beforeStats) {
-      const afterStats = computeChannelStats(afterData);
-      // Clamp gains to avoid extreme artifacts
-      const rGain = Math.max(0.75, Math.min(1.35, beforeStats.r / afterStats.r));
-      const gGain = Math.max(0.75, Math.min(1.35, beforeStats.g / afterStats.g));
-      const bGain = Math.max(0.75, Math.min(1.35, beforeStats.b / afterStats.b));
-
-      const d = afterData.data;
-      for (let i = 0; i < d.length; i += 4) {
-        d[i] = Math.min(255, d[i] * rGain);
-        d[i + 1] = Math.min(255, d[i + 1] * gGain);
-        d[i + 2] = Math.min(255, d[i + 2] * bGain);
-      }
-    }
-
-    /**
-     * Applies Clinical Filters at pixel level
-     * - 'melasma': Blue/Green channel melanin extraction + selective desaturation + mid-shadow contrast curve
-     * - 'body': Micro-contrast & tonal relief S-curve to highlight contour, cellulite, and firmness
-     */
-    function applyClinicalFilter(imgData, filterType, intensityPct) {
-      const alpha = Math.max(0, Math.min(1, intensityPct / 100));
-      if (filterType === 'original' || alpha === 0) return;
-
-      const d = imgData.data;
-
-      if (filterType === 'melasma') {
-        for (let i = 0; i < d.length; i += 4) {
-          const r = d[i];
-          const g = d[i + 1];
-          const b = d[i + 2];
-
-          // Melanin absorbs heavily in blue/green spectrum -> weighting B & G pulls hidden pigment spots out
-          const pigmentLuma = 0.12 * r + 0.36 * g + 0.52 * b;
-
-          // Mid-shadow S-curve contrast boost
-          let norm = pigmentLuma / 255;
-          let curved = norm < 0.5
-            ? 2 * norm * norm
-            : 1 - Math.pow(-2 * norm + 2, 2) / 2;
-          // Stretch contrast around skin midtones
-          let enhanced = Math.max(0, Math.min(255, (curved * 255 - 128) * 1.38 + 124));
-
-          // Selective clinical desaturation (keeps subtle cool clinical skin tone while highlighting dark brown pigment)
-          const targetR = enhanced * 0.98;
-          const targetG = enhanced * 0.96;
-          const targetB = enhanced * 0.95;
-
-          d[i] = r + (targetR - r) * alpha;
-          d[i + 1] = g + (targetG - g) * alpha;
-          d[i + 2] = b + (targetB - b) * alpha;
-        }
-      } else if (filterType === 'body') {
-        // First pass: tonal clarity + subtle warmth reduction + shadow relief
-        for (let i = 0; i < d.length; i += 4) {
-          const r = d[i];
-          const g = d[i + 1];
-          const b = d[i + 2];
-          const luma = 0.299 * r + 0.587 * g + 0.114 * b;
-
-          // S-curve contrast for body contour & relief definition
-          const norm = luma / 255;
-          const sCurve = norm - 0.18 * Math.sin(norm * Math.PI * 2) * (1 - Math.abs(norm - 0.5));
-          const ratio = luma > 1 ? (sCurve * 255) / luma : 1;
-
-          // Slight desaturation (~22%) makes shadows/contours pop more clearly
-          const satMix = 0.78;
-          const nr = Math.max(0, Math.min(255, (luma + (r - luma) * satMix) * ratio));
-          const ng = Math.max(0, Math.min(255, (luma + (g - luma) * satMix) * ratio));
-          const nb = Math.max(0, Math.min(255, (luma + (b - luma) * satMix) * ratio));
-
-          d[i] = r + (nr - r) * alpha;
-          d[i + 1] = g + (ng - g) * alpha;
-          d[i + 2] = b + (nb - b) * alpha;
-        }
-      }
-    }
-
-    /**
-     * Renders processed Before & After canvases at a specified resolution
-     */
-    function renderProcessedPair(width, height) {
-      const beforeCanvas = document.createElement('canvas');
-      beforeCanvas.width = width;
-      beforeCanvas.height = height;
-      const bCtx = beforeCanvas.getContext('2d', { willReadFrequently: true });
-
-      const afterCanvas = document.createElement('canvas');
-      afterCanvas.width = width;
-      afterCanvas.height = height;
-      const aCtx = afterCanvas.getContext('2d', { willReadFrequently: true });
-
-      // Draw Before
-      if (AppState.loadedBeforeImg) {
-        drawCover(bCtx, AppState.loadedBeforeImg, width, height);
-      }
-
-      // Draw After with Micro-Alignment transforms
-      if (AppState.loadedAfterImg) {
-        aCtx.save();
-        aCtx.translate(width / 2, height / 2);
-        const dx = (AppState.align.x / 100) * width;
-        const dy = (AppState.align.y / 100) * height;
-        const scale = AppState.align.zoom / 100;
-        const rad = (AppState.align.rot * Math.PI) / 180;
-        aCtx.translate(dx, dy);
-        aCtx.rotate(rad);
-        aCtx.scale(scale, scale);
-        aCtx.translate(-width / 2, -height / 2);
-        drawCover(aCtx, AppState.loadedAfterImg, width, height);
-        aCtx.restore();
-      }
-
-      const bImgData = bCtx.getImageData(0, 0, width, height);
-      const aImgData = aCtx.getImageData(0, 0, width, height);
-
-      // 1. Automatic Light Normalization (before clinical filter)
-      if (AppState.normalizeLight) {
-        const beforeStats = computeChannelStats(bImgData);
-        applyLightNormalization(aImgData, beforeStats);
-      }
-
-      // 2. Clinical Filters
-      applyClinicalFilter(bImgData, AppState.filterType, AppState.filterIntensity);
-      applyClinicalFilter(aImgData, AppState.filterType, AppState.filterIntensity);
-
-      bCtx.putImageData(bImgData, 0, 0);
-      aCtx.putImageData(aImgData, 0, 0);
-
-      return { beforeCanvas, afterCanvas };
-    }
-
     function drawCover(ctx, img, w, h) {
       const imgRatio = img.width / img.height;
       const targetRatio = w / h;
@@ -1667,8 +1738,109 @@
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
     }
 
+    function computeChannelStats(imgData) {
+      const d = imgData.data;
+      let r = 0, g = 0, b = 0, count = 0;
+      for (let i = 0; i < d.length; i += 16) {
+        r += d[i];
+        g += d[i + 1];
+        b += d[i + 2];
+        count++;
+      }
+      return { r: r / count || 1, g: g / count || 1, b: b / count || 1 };
+    }
+
+    function applyLightNormalization(afterData, beforeStats) {
+      const afterStats = computeChannelStats(afterData);
+      const rGain = Math.max(0.75, Math.min(1.35, beforeStats.r / afterStats.r));
+      const gGain = Math.max(0.75, Math.min(1.35, beforeStats.g / afterStats.g));
+      const bGain = Math.max(0.75, Math.min(1.35, beforeStats.b / afterStats.b));
+      const d = afterData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        d[i] = Math.min(255, d[i] * rGain);
+        d[i + 1] = Math.min(255, d[i + 1] * gGain);
+        d[i + 2] = Math.min(255, d[i + 2] * bGain);
+      }
+    }
+
+    function applyClinicalFilter(imgData, filterType, intensityPct) {
+      const alpha = Math.max(0, Math.min(1, intensityPct / 100));
+      if (filterType === 'original' || alpha === 0) return;
+      const d = imgData.data;
+
+      if (filterType === 'melasma') {
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          // Melanin absorbs blue/green wavelengths strongly
+          const pigmentLuma = 0.12 * r + 0.36 * g + 0.52 * b;
+          const norm = pigmentLuma / 255;
+          const curved = norm < 0.5 ? 2 * norm * norm : 1 - Math.pow(-2 * norm + 2, 2) / 2;
+          const enhanced = Math.max(0, Math.min(255, (curved * 255 - 128) * 1.4 + 124));
+          d[i] = r + (enhanced * 0.98 - r) * alpha;
+          d[i + 1] = g + (enhanced * 0.96 - g) * alpha;
+          d[i + 2] = b + (enhanced * 0.95 - b) * alpha;
+        }
+      } else if (filterType === 'body') {
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+          const norm = luma / 255;
+          const sCurve = norm - 0.19 * Math.sin(norm * Math.PI * 2) * (1 - Math.abs(norm - 0.5));
+          const ratio = luma > 1 ? (sCurve * 255) / luma : 1;
+          const satMix = 0.76;
+          const nr = Math.max(0, Math.min(255, (luma + (r - luma) * satMix) * ratio));
+          const ng = Math.max(0, Math.min(255, (luma + (g - luma) * satMix) * ratio));
+          const nb = Math.max(0, Math.min(255, (luma + (b - luma) * satMix) * ratio));
+          d[i] = r + (nr - r) * alpha;
+          d[i + 1] = g + (ng - g) * alpha;
+          d[i + 2] = b + (nb - b) * alpha;
+        }
+      }
+    }
+
+    function renderProcessedPair(width, height) {
+      const beforeCanvas = document.createElement('canvas');
+      beforeCanvas.width = width;
+      beforeCanvas.height = height;
+      const bCtx = beforeCanvas.getContext('2d', { willReadFrequently: true });
+
+      const afterCanvas = document.createElement('canvas');
+      afterCanvas.width = width;
+      afterCanvas.height = height;
+      const aCtx = afterCanvas.getContext('2d', { willReadFrequently: true });
+
+      if (AppState.loadedBeforeImg) drawCover(bCtx, AppState.loadedBeforeImg, width, height);
+
+      if (AppState.loadedAfterImg) {
+        aCtx.save();
+        aCtx.translate(width / 2, height / 2);
+        aCtx.translate((AppState.align.x / 100) * width, (AppState.align.y / 100) * height);
+        aCtx.rotate((AppState.align.rot * Math.PI) / 180);
+        const s = AppState.align.zoom / 100;
+        aCtx.scale(s, s);
+        aCtx.translate(-width / 2, -height / 2);
+        drawCover(aCtx, AppState.loadedAfterImg, width, height);
+        aCtx.restore();
+      }
+
+      const bData = bCtx.getImageData(0, 0, width, height);
+      const aData = aCtx.getImageData(0, 0, width, height);
+
+      if (AppState.normalizeLight) {
+        const bStats = computeChannelStats(bData);
+        applyLightNormalization(aData, bStats);
+      }
+
+      applyClinicalFilter(bData, AppState.filterType, AppState.filterIntensity);
+      applyClinicalFilter(aData, AppState.filterType, AppState.filterIntensity);
+
+      bCtx.putImageData(bData, 0, 0);
+      aCtx.putImageData(aData, 0, 0);
+      return { beforeCanvas, afterCanvas };
+    }
+
     // =========================================================================
-    // 9. COMPARISON SCREEN & INTERACTIVE SLIDER
+    // 8. COMPARISON STUDIO & DUAL WATERMARK PREVIEW
     // =========================================================================
     function openCompare(patientId) {
       AppState.activePatientId = patientId;
@@ -1680,28 +1852,82 @@
 
       document.getElementById('compare-patient-name').textContent = patient.name;
       document.getElementById('compare-protocol-meta').textContent = `${patient.region} • ${patient.protocol}`;
-      document.getElementById('label-date-before').textContent = formatDateBR(patient.beforeDate);
-      document.getElementById('label-date-after').textContent = formatDateBR(patient.afterDate);
+      document.getElementById('footer-date-before').textContent = formatDateBR(patient.beforeMeta?.date);
+      document.getElementById('footer-date-after').textContent = formatDateBR(patient.afterMeta?.date);
 
       resetCompareState(false);
+      updateStudioWatermarksUI();
       showScreen('compare');
 
-      // Load images into memory for fast rendering
       const bImg = new Image();
       const aImg = new Image();
-      let loaded = 0;
-      const onBothLoaded = () => {
-        loaded++;
-        if (loaded === 2) {
+      let count = 0;
+      const onReady = () => {
+        count++;
+        if (count === 2) {
           AppState.loadedBeforeImg = bImg;
           AppState.loadedAfterImg = aImg;
           updateCompareCanvases();
         }
       };
-      bImg.onload = onBothLoaded;
-      aImg.onload = onBothLoaded;
+      bImg.onload = onReady;
+      aImg.onload = onReady;
       bImg.src = patient.beforePhoto;
       aImg.src = patient.afterPhoto;
+    }
+
+    function updateStudioWatermarksUI() {
+      const s = AppState.settings;
+      const wmWrap = document.getElementById('preview-center-watermark');
+      const wmImg = document.getElementById('preview-wm-logo-img');
+      const wmText = document.getElementById('preview-wm-text');
+
+      if (s.watermarkCenterEnabled) {
+        wmWrap.classList.remove('hidden');
+        wmWrap.style.opacity = String(s.watermarkOpacity / 100);
+        if (s.clinicLogo) {
+          wmImg.src = s.clinicLogo;
+          wmImg.classList.remove('hidden');
+          wmText.classList.add('hidden');
+        } else {
+          wmText.textContent = s.clinicName || 'SUA CLÍNICA';
+          wmText.classList.remove('hidden');
+          wmImg.classList.add('hidden');
+        }
+      } else {
+        wmWrap.classList.add('hidden');
+      }
+
+      const footerBar = document.getElementById('preview-footer-bar');
+      const footerImg = document.getElementById('footer-logo-img');
+      const footerName = document.getElementById('footer-clinic-name');
+
+      footerBar.classList.toggle('hidden', !s.footerSignatureEnabled);
+      if (s.clinicLogo) {
+        footerImg.src = s.clinicLogo;
+        footerImg.classList.remove('hidden');
+        footerName.classList.add('hidden');
+      } else {
+        footerName.textContent = s.clinicName || 'Sua Clínica';
+        footerName.classList.remove('hidden');
+        footerImg.classList.add('hidden');
+      }
+    }
+
+    function setCompareLayout(layout) {
+      AppState.compareLayout = layout;
+      document.querySelectorAll('.layout-tab').forEach((btn) => {
+        const active = btn.dataset.layout === layout;
+        btn.className = active
+          ? 'layout-tab py-2.5 px-1 rounded-xl text-[11px] font-semibold bg-champagne text-obsidian transition-all'
+          : 'layout-tab py-2.5 px-1 rounded-xl text-[11px] font-semibold text-zinc-400 hover:text-white transition-all';
+      });
+
+      document.getElementById('view-stacked').classList.toggle('hidden', layout !== 'stacked');
+      document.getElementById('view-side').classList.toggle('hidden', layout !== 'side');
+      document.getElementById('view-slider').classList.toggle('hidden', layout !== 'slider');
+      document.getElementById('slider-axis-bar').classList.toggle('hidden', layout !== 'slider');
+      updateCompareCanvases();
     }
 
     function resetCompareState(rerender = true) {
@@ -1731,11 +1957,9 @@
     function updateFilterButtonsUI() {
       document.querySelectorAll('.filter-btn').forEach((btn) => {
         const active = btn.dataset.filter === AppState.filterType;
-        if (active) {
-          btn.className = 'filter-btn py-3 px-2 rounded-2xl border text-xs font-semibold transition-all bg-champagne text-obsidian border-champagne';
-        } else {
-          btn.className = 'filter-btn py-3 px-2 rounded-2xl border text-xs font-semibold transition-all bg-obsidian text-zinc-300 border-borderSubtle hover:border-champagne/50';
-        }
+        btn.className = active
+          ? 'filter-btn py-3 px-2 rounded-2xl border text-xs font-semibold transition-all bg-champagne text-obsidian border-champagne'
+          : 'filter-btn py-3 px-2 rounded-2xl border text-xs font-semibold transition-all bg-obsidian text-zinc-300 border-borderSubtle hover:border-champagne/50';
       });
       document.getElementById('filter-intensity-wrap').classList.toggle('hidden', AppState.filterType === 'original');
     }
@@ -1746,82 +1970,87 @@
       if (renderFrameId) cancelAnimationFrame(renderFrameId);
 
       renderFrameId = requestAnimationFrame(() => {
-        // Working resolution for crisp, instant real-time mobile preview
-        const W = 450, H = 600;
-        const { beforeCanvas, afterCanvas } = renderProcessedPair(W, H);
-
-        // Paint Side-by-Side canvases
-        const sbsB = document.getElementById('canvas-sbs-before');
-        const sbsA = document.getElementById('canvas-sbs-after');
-        sbsB.width = W; sbsB.height = H;
-        sbsA.width = W; sbsA.height = H;
-        sbsB.getContext('2d').drawImage(beforeCanvas, 0, 0);
-        sbsA.getContext('2d').drawImage(afterCanvas, 0, 0);
-
-        // Paint Slider canvases
-        const slB = document.getElementById('canvas-slider-before');
-        const slA = document.getElementById('canvas-slider-after');
-        slB.width = W; slB.height = H;
-        slA.width = W; slA.height = H;
-        slB.getContext('2d').drawImage(beforeCanvas, 0, 0);
-        slA.getContext('2d').drawImage(afterCanvas, 0, 0);
+        if (AppState.compareLayout === 'stacked') {
+          const W = 560, H = 350;
+          const { beforeCanvas, afterCanvas } = renderProcessedPair(W, H);
+          const b = document.getElementById('canvas-stack-before');
+          const a = document.getElementById('canvas-stack-after');
+          b.width = W; b.height = H;
+          a.width = W; a.height = H;
+          b.getContext('2d').drawImage(beforeCanvas, 0, 0);
+          a.getContext('2d').drawImage(afterCanvas, 0, 0);
+        } else if (AppState.compareLayout === 'side') {
+          const W = 420, H = 560;
+          const { beforeCanvas, afterCanvas } = renderProcessedPair(W, H);
+          const b = document.getElementById('canvas-side-before');
+          const a = document.getElementById('canvas-side-after');
+          b.width = W; b.height = H;
+          a.width = W; a.height = H;
+          b.getContext('2d').drawImage(beforeCanvas, 0, 0);
+          a.getContext('2d').drawImage(afterCanvas, 0, 0);
+        } else {
+          const W = 480, H = 600;
+          const { beforeCanvas, afterCanvas } = renderProcessedPair(W, H);
+          const b = document.getElementById('canvas-slider-before');
+          const a = document.getElementById('canvas-slider-after');
+          b.width = W; b.height = H;
+          a.width = W; a.height = H;
+          b.getContext('2d').drawImage(beforeCanvas, 0, 0);
+          a.getContext('2d').drawImage(afterCanvas, 0, 0);
+        }
       });
     }
 
     // =========================================================================
-    // 10. HIGH-RESOLUTION INSTAGRAM 4:5 (1080x1350) EXPORT
+    // 9. HIGH-RESOLUTION EXPORT (4:5 1080x1350 & 9:16 1080x1920)
     // =========================================================================
     function generateExportCanvas() {
       const patient = getActivePatient();
+      const s = AppState.settings;
+      const isStories = AppState.exportFormat === '9:16';
       const W = 1080;
-      const H = 1350;
+      const H = isStories ? 1920 : 1350;
+
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // Luxury matte obsidian background
+      // Matte Obsidian Background
       ctx.fillStyle = '#0A0A0C';
       ctx.fillRect(0, 0, W, H);
 
-      // Process high-res photo panels (each 516 x 960 -> fits cleanly with elegant margins)
-      const panelW = 516;
-      const panelH = 960;
-      const { beforeCanvas, afterCanvas } = renderProcessedPair(panelW, panelH);
+      // Header metadata
+      const headerH = isStories ? 180 : 120;
+      const footerH = s.footerSignatureEnabled ? (isStories ? 220 : 165) : 48;
+      const pad = 24;
+      const gap = 8;
 
-      // Top Header Bar
       ctx.fillStyle = '#D4AF37';
       ctx.font = '600 24px Inter, system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(patient.protocol.toUpperCase() + '  •  ' + patient.region.toUpperCase(), W / 2, 82);
+      ctx.fillText(`${patient.protocol.toUpperCase()}  •  ${patient.region.toUpperCase()}`, W / 2, isStories ? 110 : 72);
 
-      // Subtle gold accent line
       ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(W / 2 - 90, 108);
-      ctx.lineTo(W / 2 + 90, 108);
+      ctx.moveTo(W / 2 - 80, isStories ? 136 : 94);
+      ctx.lineTo(W / 2 + 80, isStories ? 136 : 94);
       ctx.stroke();
 
-      const topY = 148;
-      const leftX = 20;
-      const rightX = 544;
+      const areaX = pad;
+      const areaY = headerH;
+      const areaW = W - pad * 2;
+      const areaH = H - headerH - footerH;
 
-      // Draw Before & After Panels
-      ctx.drawImage(beforeCanvas, leftX, topY);
-      ctx.drawImage(afterCanvas, rightX, topY);
+      // Determine layout (if in slider mode, use stacked for vertical slider or side for horizontal)
+      const useStacked =
+        AppState.compareLayout === 'stacked' ||
+        (AppState.compareLayout === 'slider' && AppState.sliderAxis === 'vertical');
 
-      // Subtle border frames
-      ctx.strokeStyle = '#26262E';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(leftX, topY, panelW, panelH);
-      ctx.strokeRect(rightX, topY, panelW, panelH);
-
-      // Pill Badges inside photos
       const drawBadge = (text, x, y, bg, fg) => {
         ctx.font = '700 22px Inter, system-ui, sans-serif';
-        const metrics = ctx.measureText(text);
-        const bw = metrics.width + 36;
+        const bw = ctx.measureText(text).width + 36;
         const bh = 44;
         ctx.fillStyle = bg;
         ctx.beginPath();
@@ -1833,117 +2062,192 @@
         ctx.fillText(text, x + bw / 2, y + bh / 2 + 1);
       };
 
-      drawBadge('ANTES', leftX + 20, topY + 20, 'rgba(10, 10, 12, 0.78)', '#FFFFFF');
-      drawBadge('DEPOIS', rightX + panelW - 142, topY + 20, 'rgba(212, 175, 55, 0.95)', '#0A0A0C');
+      if (useStacked) {
+        // EMPILHADO (Cima / Baixo)
+        const panelW = areaW;
+        const panelH = Math.floor((areaH - gap) / 2);
+        const { beforeCanvas, afterCanvas } = renderProcessedPair(panelW, panelH);
 
-      // Dates right under panels
-      ctx.textBaseline = 'alphabetic';
-      ctx.font = '500 22px Inter, system-ui, sans-serif';
-      ctx.fillStyle = '#9CA3AF';
-      ctx.textAlign = 'left';
-      ctx.fillText(formatDateBR(patient.beforeDate), leftX + 8, topY + panelH + 38);
+        ctx.drawImage(beforeCanvas, areaX, areaY);
+        ctx.drawImage(afterCanvas, areaX, areaY + panelH + gap);
 
-      ctx.textAlign = 'right';
-      ctx.fillText(formatDateBR(patient.afterDate), rightX + panelW - 8, topY + panelH + 38);
+        ctx.strokeStyle = '#26262E';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(areaX, areaY, panelW, panelH);
+        ctx.strokeRect(areaX, areaY + panelH + gap, panelW, panelH);
 
-      // Discreet Filter Indicator if active
-      if (AppState.filterType !== 'original' || AppState.normalizeLight) {
-        const tags = [];
-        if (AppState.filterType === 'melasma') tags.push('Modo Melasma & Manchas');
-        if (AppState.filterType === 'body') tags.push('Modo Contorno Corporal');
-        if (AppState.normalizeLight) tags.push('Luz Padronizada');
+        drawBadge('ANTES', areaX + 20, areaY + 20, 'rgba(10, 10, 12, 0.8)', '#FFFFFF');
+        drawBadge('DEPOIS', areaX + 20, areaY + panelH + gap + 20, 'rgba(212, 175, 55, 0.95)', '#0A0A0C');
+      } else {
+        // LADO A LADO (Esq / Dir)
+        const panelW = Math.floor((areaW - gap) / 2);
+        const panelH = areaH;
+        const { beforeCanvas, afterCanvas } = renderProcessedPair(panelW, panelH);
 
-        ctx.textAlign = 'center';
-        ctx.font = '500 20px Inter, system-ui, sans-serif';
-        ctx.fillStyle = '#6B7280';
-        ctx.fillText(tags.join('  •  '), W / 2, topY + panelH + 38);
+        ctx.drawImage(beforeCanvas, areaX, areaY);
+        ctx.drawImage(afterCanvas, areaX + panelW + gap, areaY);
+
+        ctx.strokeStyle = '#26262E';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(areaX, areaY, panelW, panelH);
+        ctx.strokeRect(areaX + panelW + gap, areaY, panelW, panelH);
+
+        drawBadge('ANTES', areaX + 20, areaY + 20, 'rgba(10, 10, 12, 0.8)', '#FFFFFF');
+        drawBadge('DEPOIS', areaX + panelW + gap + panelW - 142, areaY + 20, 'rgba(212, 175, 55, 0.95)', '#0A0A0C');
       }
 
-      // Elegant Clinic Watermark Footer
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 34px Inter, system-ui, sans-serif';
-      ctx.fillText(AppState.clinicName, W / 2, H - 94);
+      // 1. CENTRAL ANTI-THEFT WATERMARK (Right over the dividing line)
+      if (s.watermarkCenterEnabled) {
+        const cx = areaX + areaW / 2;
+        const cy = areaY + areaH / 2;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0.05, Math.min(0.35, s.watermarkOpacity / 100));
 
-      ctx.fillStyle = '#D4AF37';
-      ctx.font = '500 18px Inter, system-ui, sans-serif';
-      ctx.fillText('REGISTRO CLÍNICO PADRONIZADO  •  ESTETIQ CAM', W / 2, H - 56);
+        if (AppState.loadedLogoImg) {
+          const maxW = areaW * 0.48;
+          const maxH = areaH * 0.22;
+          const ratio = Math.min(maxW / AppState.loadedLogoImg.width, maxH / AppState.loadedLogoImg.height);
+          const lw = AppState.loadedLogoImg.width * ratio;
+          const lh = AppState.loadedLogoImg.height * ratio;
+          ctx.drawImage(AppState.loadedLogoImg, cx - lw / 2, cy - lh / 2, lw, lh);
+        } else {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 46px Inter, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText((s.clinicName || 'SUA CLÍNICA').toUpperCase(), cx, cy);
+        }
+        ctx.restore();
+      }
+
+      // 2. FOOTER SIGNATURE (Logo/Name + Dates)
+      if (s.footerSignatureEnabled) {
+        const footerTop = areaY + areaH;
+        const footerMidY = footerTop + footerH / 2;
+
+        ctx.textBaseline = 'middle';
+        ctx.font = '500 22px Inter, system-ui, sans-serif';
+        ctx.fillStyle = '#9CA3AF';
+        ctx.textAlign = 'left';
+        ctx.fillText(`Antes: ${formatDateBR(patient.beforeMeta?.date)}`, pad + 8, footerMidY);
+
+        ctx.textAlign = 'right';
+        ctx.fillText(`Depois: ${formatDateBR(patient.afterMeta?.date)}`, W - pad - 8, footerMidY);
+
+        if (AppState.loadedLogoImg) {
+          const maxW = 320;
+          const maxH = isStories ? 86 : 68;
+          const ratio = Math.min(maxW / AppState.loadedLogoImg.width, maxH / AppState.loadedLogoImg.height);
+          const lw = AppState.loadedLogoImg.width * ratio;
+          const lh = AppState.loadedLogoImg.height * ratio;
+          ctx.drawImage(AppState.loadedLogoImg, W / 2 - lw / 2, footerMidY - lh / 2 - 8, lw, lh);
+        } else {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '600 32px Inter, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(s.clinicName || 'Sua Clínica', W / 2, footerMidY - 12);
+        }
+
+        ctx.fillStyle = '#D4AF37';
+        ctx.font = '500 16px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ESTETIQ CAM  •  REGISTRO CLÍNICO PADRONIZADO', W / 2, H - (isStories ? 42 : 28));
+      }
 
       return canvas;
     }
 
-    async function exportSaveImage() {
+    function exportDownloadPNG() {
       const patient = getActivePatient();
       if (!patient) return;
-      showToast('Gerando imagem 4:5 em alta resolução...', 'info');
-
+      showToast(`Gerando PNG ${AppState.exportFormat} em alta resolução...`, 'info');
       setTimeout(() => {
         const canvas = generateExportCanvas();
         const link = document.createElement('a');
-        const safeName = patient.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        link.download = `antes-depois-${safeName}.png`;
+        const safe = patient.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        link.download = `estetiq-${safe}-${AppState.exportFormat.replace(':', 'x')}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
-        showToast('Imagem 4:5 salva com sucesso!', 'success');
+        showToast('Comparação salva em PNG!', 'success');
       }, 60);
     }
 
-    async function exportShareImage() {
+    function exportSharePNG() {
       const patient = getActivePatient();
       if (!patient) return;
-
       const canvas = generateExportCanvas();
       canvas.toBlob(async (blob) => {
         if (!blob) return;
-        const safeName = patient.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        const file = new File([blob], `antes-depois-${safeName}.png`, { type: 'image/png' });
-
+        const safe = patient.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const file = new File([blob], `estetiq-${safe}.png`, { type: 'image/png' });
         if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
             await navigator.share({
-              title: `Evolução Clínica — ${AppState.clinicName}`,
+              title: `Evolução Clínica — ${AppState.settings.clinicName}`,
               text: `Antes e Depois (${patient.protocol} - ${patient.region})`,
               files: [file],
             });
           } catch (err) {
-            if (err.name !== 'AbortError') {
-              showToast('Compartilhamento cancelado.', 'info');
-            }
+            if (err.name !== 'AbortError') showToast('Compartilhamento cancelado.', 'info');
           }
         } else {
-          // Fallback to download
           const link = document.createElement('a');
           link.download = file.name;
           link.href = URL.createObjectURL(blob);
           link.click();
-          showToast('Compartilhamento nativo indisponível. Imagem baixada!', 'info');
+          showToast('Imagem baixada (compartilhamento nativo indisponível).', 'info');
         }
       }, 'image/png');
     }
 
     // =========================================================================
-    // 11. EVENT LISTENERS & INITIALIZATION
+    // 10. EVENT BINDING & BOOTSTRAP
     // =========================================================================
     function bindEvents() {
-      // Clinic Name Modal
+      // Clinic Config Modal
       const modalClinic = document.getElementById('modal-clinic');
-      document.getElementById('btn-edit-clinic').addEventListener('click', () => {
-        document.getElementById('input-clinic-name').value = AppState.clinicName;
-        modalClinic.classList.remove('hidden');
-        modalClinic.classList.add('flex');
-      });
-      document.getElementById('btn-cancel-clinic').addEventListener('click', () => {
+      document.getElementById('btn-open-clinic-config').addEventListener('click', openClinicConfigModal);
+      document.getElementById('btn-studio-wm-config').addEventListener('click', openClinicConfigModal);
+      document.getElementById('btn-close-clinic').addEventListener('click', () => {
         modalClinic.classList.add('hidden');
         modalClinic.classList.remove('flex');
       });
-      document.getElementById('btn-save-clinic').addEventListener('click', () => {
-        const val = document.getElementById('input-clinic-name').value.trim() || 'Sua Clínica';
-        AppState.clinicName = val;
-        localStorage.setItem('estetiq_clinic_name', val);
-        renderClinicName();
+
+      document.getElementById('input-clinic-logo').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          tempLogoDataUrl = ev.target.result;
+          renderModalLogoPreview(tempLogoDataUrl);
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-remove-logo').addEventListener('click', () => {
+        tempLogoDataUrl = null;
+        renderModalLogoPreview(null);
+      });
+
+      document.getElementById('input-wm-opacity').addEventListener('input', (e) => {
+        document.getElementById('val-wm-opacity').textContent = `${e.target.value}%`;
+      });
+
+      document.getElementById('btn-save-clinic').addEventListener('click', async () => {
+        AppState.settings = {
+          id: 'clinic_profile',
+          clinicName: document.getElementById('input-clinic-name').value.trim() || 'Sua Clínica',
+          clinicLogo: tempLogoDataUrl,
+          watermarkCenterEnabled: document.getElementById('input-wm-center-enabled').checked,
+          watermarkOpacity: Number(document.getElementById('input-wm-opacity').value) || 15,
+          footerSignatureEnabled: document.getElementById('input-footer-enabled').checked,
+        };
+        await Storage.saveSettings(AppState.settings);
+        syncClinicUI();
         modalClinic.classList.add('hidden');
         modalClinic.classList.remove('flex');
-        showToast('Nome da clínica atualizado!', 'success');
+        showToast('Configurações da clínica salvas!', 'success');
       });
 
       // New Patient Modal
@@ -1961,33 +2265,27 @@
       document.getElementById('form-new-patient').addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('input-patient-name').value.trim();
-        const region = document.getElementById('input-patient-region').value;
-        const protocol = document.getElementById('input-patient-protocol').value;
         if (!name) return;
-
         const newPatient = {
           id: 'pt_' + Date.now(),
           name,
-          region,
-          protocol,
+          region: document.getElementById('input-patient-region').value,
+          protocol: document.getElementById('input-patient-protocol').value,
           createdAt: Date.now(),
           beforePhoto: null,
-          beforeDate: null,
-          beforeAngle: null,
+          beforeMeta: null,
           afterPhoto: null,
-          afterDate: null,
-          afterAngle: null,
+          afterMeta: null,
         };
-
-        await Storage.save(newPatient);
-        AppState.patients = await Storage.getAll();
+        await Storage.savePatient(newPatient);
+        AppState.patients = await Storage.getAllPatients();
         renderPatientList();
         modalNew.classList.add('hidden');
         modalNew.classList.remove('flex');
         openCamera(newPatient.id, 'before');
       });
 
-      // Delete Confirm Modal
+      // Delete Confirm
       const modalConfirm = document.getElementById('modal-confirm');
       document.getElementById('btn-cancel-confirm').addEventListener('click', () => {
         pendingDeleteId = null;
@@ -1996,19 +2294,19 @@
       });
       document.getElementById('btn-ok-confirm').addEventListener('click', async () => {
         if (pendingDeleteId) {
-          await Storage.remove(pendingDeleteId);
-          AppState.patients = await Storage.getAll();
+          await Storage.deletePatient(pendingDeleteId);
+          AppState.patients = await Storage.getAllPatients();
           renderPatientList();
-          showToast('Protocolo removido.', 'info');
+          showToast('Paciente excluído.', 'info');
         }
         pendingDeleteId = null;
         modalConfirm.classList.add('hidden');
         modalConfirm.classList.remove('flex');
       });
 
-      // Demo buttons
-      document.getElementById('btn-load-demo').addEventListener('click', loadDemoPatient);
-      document.getElementById('btn-empty-demo').addEventListener('click', loadDemoPatient);
+      // Demo Mode
+      document.getElementById('btn-load-demo').addEventListener('click', loadDemoMode);
+      document.getElementById('btn-empty-demo').addEventListener('click', loadDemoMode);
 
       // Camera Controls
       document.getElementById('btn-cam-back').addEventListener('click', () => showScreen('home'));
@@ -2028,7 +2326,7 @@
         }
       });
 
-      // Ghost Overlay Controls
+      // Ghost Controls
       document.getElementById('slider-ghost-opacity').addEventListener('input', (e) => {
         const val = Number(e.target.value);
         document.getElementById('ghost-opacity-val').textContent = `${val}%`;
@@ -2050,69 +2348,84 @@
           contourCanvas.classList.remove('hidden');
           contourCanvas.style.opacity = String(Math.max(op, 0.5));
           btn.classList.add('bg-champagne', 'text-obsidian', 'border-champagne');
-          btn.classList.remove('bg-graphiteLight', 'text-zinc-300', 'border-borderSubtle');
+          btn.classList.remove('bg-surfaceLight', 'text-zinc-300', 'border-borderSubtle');
         } else {
           contourCanvas.classList.add('hidden');
           ghostImg.classList.remove('hidden');
           ghostImg.style.opacity = String(op);
           btn.classList.remove('bg-champagne', 'text-obsidian', 'border-champagne');
-          btn.classList.add('bg-graphiteLight', 'text-zinc-300', 'border-borderSubtle');
+          btn.classList.add('bg-surfaceLight', 'text-zinc-300', 'border-borderSubtle');
         }
       });
 
-      // Comparison Screen Controls
+      // Studio Controls
       document.getElementById('btn-compare-back').addEventListener('click', () => showScreen('home'));
       document.getElementById('btn-reset-adjust').addEventListener('click', () => {
         resetCompareState(true);
         showToast('Ajustes resetados.', 'info');
       });
 
-      // Compare View Tabs
-      const tabSbs = document.getElementById('tab-side-by-side');
-      const tabSlider = document.getElementById('tab-slider');
-      tabSbs.addEventListener('click', () => {
-        AppState.compareView = 'sbs';
-        document.getElementById('view-side-by-side').classList.remove('hidden');
-        document.getElementById('view-slider').classList.add('hidden');
-        tabSbs.className = 'py-2.5 rounded-xl text-xs font-semibold bg-champagne text-obsidian transition-all';
-        tabSlider.className = 'py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all';
-      });
-      tabSlider.addEventListener('click', () => {
-        AppState.compareView = 'slider';
-        document.getElementById('view-side-by-side').classList.add('hidden');
-        document.getElementById('view-slider').classList.remove('hidden');
-        tabSlider.className = 'py-2.5 rounded-xl text-xs font-semibold bg-champagne text-obsidian transition-all';
-        tabSbs.className = 'py-2.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all';
+      document.querySelectorAll('.layout-tab').forEach((btn) => {
+        btn.addEventListener('click', () => setCompareLayout(btn.dataset.layout));
       });
 
-      // Interactive Draggable Comparison Slider (Mouse + Touch)
+      // Dual-Axis Interactive Slider
       const sliderBox = document.getElementById('view-slider');
       const sliderClip = document.getElementById('slider-before-clip');
       const sliderHandle = document.getElementById('slider-handle');
+      const sliderAxisBtn = document.getElementById('btn-toggle-slider-axis');
+      const sliderIcon = document.getElementById('slider-handle-icon');
+      let sliderPct = 50;
       let dragging = false;
 
-      const updateSliderPos = (clientX) => {
+      function applySliderVisual(pct) {
+        sliderPct = Math.max(0, Math.min(100, pct));
+        if (AppState.sliderAxis === 'horizontal') {
+          sliderClip.style.clipPath = `inset(0 ${100 - sliderPct}% 0 0)`;
+          sliderHandle.className = 'absolute top-0 bottom-0 w-0.5 bg-champagne shadow-[0_0_12px_rgba(212,175,55,0.9)] pointer-events-none';
+          sliderHandle.style.left = `${sliderPct}%`;
+          sliderHandle.style.top = '0';
+          sliderBox.style.cursor = 'ew-resize';
+          sliderIcon.style.transform = 'rotate(0deg)';
+        } else {
+          sliderClip.style.clipPath = `inset(0 0 ${100 - sliderPct}% 0)`;
+          sliderHandle.className = 'absolute left-0 right-0 h-0.5 bg-champagne shadow-[0_0_12px_rgba(212,175,55,0.9)] pointer-events-none';
+          sliderHandle.style.top = `${sliderPct}%`;
+          sliderHandle.style.left = '0';
+          sliderBox.style.cursor = 'ns-resize';
+          sliderIcon.style.transform = 'rotate(90deg)';
+        }
+      }
+
+      sliderAxisBtn.addEventListener('click', () => {
+        AppState.sliderAxis = AppState.sliderAxis === 'horizontal' ? 'vertical' : 'horizontal';
+        sliderAxisBtn.textContent = AppState.sliderAxis === 'horizontal' ? 'Horizontal (Esq / Dir)' : 'Vertical (Cima / Baixo)';
+        applySliderVisual(50);
+      });
+
+      const handleSlidePointer = (clientX, clientY) => {
         const rect = sliderBox.getBoundingClientRect();
-        let pct = ((clientX - rect.left) / rect.width) * 100;
-        pct = Math.max(0, Math.min(100, pct));
-        sliderClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-        sliderHandle.style.left = `${pct}%`;
+        if (AppState.sliderAxis === 'horizontal') {
+          applySliderVisual(((clientX - rect.left) / rect.width) * 100);
+        } else {
+          applySliderVisual(((clientY - rect.top) / rect.height) * 100);
+        }
       };
 
-      sliderBox.addEventListener('mousedown', (e) => { dragging = true; updateSliderPos(e.clientX); });
-      window.addEventListener('mousemove', (e) => { if (dragging) updateSliderPos(e.clientX); });
+      sliderBox.addEventListener('mousedown', (e) => { dragging = true; handleSlidePointer(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', (e) => { if (dragging) handleSlidePointer(e.clientX, e.clientY); });
       window.addEventListener('mouseup', () => { dragging = false; });
 
       sliderBox.addEventListener('touchstart', (e) => {
         dragging = true;
-        if (e.touches[0]) updateSliderPos(e.touches[0].clientX);
+        if (e.touches[0]) handleSlidePointer(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       sliderBox.addEventListener('touchmove', (e) => {
-        if (dragging && e.touches[0]) updateSliderPos(e.touches[0].clientX);
+        if (dragging && e.touches[0]) handleSlidePointer(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
       window.addEventListener('touchend', () => { dragging = false; });
 
-      // Clinical Filters & Light Normalization
+      // Filters & Normalization
       document.getElementById('toggle-normalize').addEventListener('change', (e) => {
         AppState.normalizeLight = e.target.checked;
         updateCompareCanvases();
@@ -2132,12 +2445,10 @@
         updateCompareCanvases();
       });
 
-      // Micro-Alignment Collapsible & Sliders
+      // Micro-Alignment
       document.getElementById('btn-toggle-align-panel').addEventListener('click', () => {
-        const panel = document.getElementById('panel-align-controls');
-        const icon = document.getElementById('icon-align-chevron');
-        panel.classList.toggle('hidden');
-        icon.classList.toggle('rotate-180');
+        document.getElementById('panel-align-controls').classList.toggle('hidden');
+        document.getElementById('icon-align-chevron').classList.toggle('rotate-180');
       });
 
       document.getElementById('slider-align-zoom').addEventListener('input', (e) => {
@@ -2161,16 +2472,28 @@
         updateCompareCanvases();
       });
 
-      // Export Buttons
-      document.getElementById('btn-export-save').addEventListener('click', exportSaveImage);
-      document.getElementById('btn-export-share').addEventListener('click', exportShareImage);
+      // Export Format & Actions
+      document.querySelectorAll('.format-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          AppState.exportFormat = btn.dataset.format;
+          document.querySelectorAll('.format-btn').forEach((b) => {
+            const active = b.dataset.format === AppState.exportFormat;
+            b.className = active
+              ? 'format-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all bg-champagne/15 border-champagne text-champagne'
+              : 'format-btn py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all bg-obsidian border-borderSubtle text-zinc-400';
+          });
+        });
+      });
+
+      document.getElementById('btn-export-download').addEventListener('click', exportDownloadPNG);
+      document.getElementById('btn-export-share').addEventListener('click', exportSharePNG);
     }
 
-    // Bootstrap App
     window.addEventListener('DOMContentLoaded', async () => {
       await Storage.init();
-      AppState.patients = await Storage.getAll();
-      renderClinicName();
+      AppState.settings = await Storage.getSettings();
+      AppState.patients = await Storage.getAllPatients();
+      syncClinicUI();
       renderPatientList();
       bindEvents();
     });
